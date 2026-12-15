@@ -122,10 +122,6 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
-              <queries>
-                  <package android:name="com.whatsapp"/>
-                  <package android:name="com.whatsapp.w4b"/>
-              </queries>
               <application
                   android:allowBackup="true"
                   android:icon="@drawable/ic_launcher"
@@ -210,9 +206,6 @@ jobs:
           .edbtn{border:0;background:#e2e8f0;color:var(--bd);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700}
           .note{font-size:13px;color:var(--m);line-height:1.45;margin-top:4px}
           .empty{text-align:center;color:var(--m);padding:34px 16px}
-          .sbox{border:1px solid var(--l);border-radius:14px;padding:10px 12px;margin-bottom:10px}
-          .sbox b{display:block;font-size:14px;margin-bottom:8px}
-          .sbox .b2{margin-bottom:0}
           </style></head><body><div id="app"></div>
           <script>
           const $=s=>document.querySelector(s),app=$('#app');
@@ -239,10 +232,7 @@ jobs:
             place:'இடம் / வேலை',amt:'தொகை (₹)',date:'தேதி',note:'குறிப்பு (விரும்பினால்)',
             tblHint:'கட்டத்தை அழுத்திப் பிடித்தால் தொகை மாற்றலாம் · இரு விரலால் Zoom செய்யலாம்',
             machSec:'மெசின் வாடகை / கூடுதல்',addM:'+ மெசின் வாடகை சேர்',newM:'புதிய மெசின் வாடகை',editM:'பெயர் மாற்று',
-            waNum:'📲 WhatsApp (நம்பருக்கு)',othShare:'📤 Share',smsNum:'💬 SMS (நம்பருக்கு)',
-            noPhone:'மொபைல் எண் சேமிக்கப்படவில்லை! ✎ தட்டி மொபைல் எண் சேர்க்கவும்.',
             shTxt:'📝 Text ஆக அனுப்பு',shPdf:'📄 PDF ஆக அனுப்பு',shImg:'🖼️ Image ஆக அனுப்பு',
-            selSend:'யார் யார் வர வேண்டும்?',
             settings:'அமைப்புகள்',lang:'மொழி',split:'தொகையைப் பிரித்துக் கொடு',
             splitDesc:'On: ₹3600 கொடுத்து 3 பேரைத் தேர்ந்தால் ஒவ்வொருவருக்கும் ₹1200. Off: கொடுத்த தொகை ஒவ்வொருவருக்கும்.',
             updTitle:'செயலியைப் புதுப்பி',updDesc:'புதிய APK பதிவிறங்கும். அதைத் தொட்டு நிறுவவும்; தரவு அழியாது.',updBtn:'↓ செயலியைப் புதுப்பி',
@@ -266,10 +256,7 @@ jobs:
             place:'Idam / Velai',amt:'Thogai (₹)',date:'Thethi',note:'Kurippu (viruppam)',
             tblHint:'Kattathai azhuthi pidicha thogai maathalam · 2 viralal Zoom pannalam',
             machSec:'Machine Rent / Extra',addM:'+ Machine Rent Ser',newM:'Puthiya Machine Rent',editM:'Peyar maathu',
-            waNum:'📲 WhatsApp (Number ku)',othShare:'📤 Share',smsNum:'💬 SMS (Number ku)',
-            noPhone:'Mobile number save aagala! ✎ thatti number serunga.',
             shTxt:'📝 Text aaga anuppu',shPdf:'📄 PDF aaga anuppu',shImg:'🖼️ Image aaga anuppu',
-            selSend:'Yaar yaar varanum?',
             settings:'Settings',lang:'Mozhi (Language)',split:'Thogaiyai pirithu kodu',
             splitDesc:'On: ₹3600 kuduthu 3 pera select panna ovvoruvarukkum ₹1200. Off: kudutha thogai ovvoruvarukkum.',
             updTitle:'App Update pannu',updDesc:'Puthiya APK download aagum. Athai thatti install pannunga; data azhiyathu.',updBtn:'↓ App Update pannu',
@@ -293,10 +280,7 @@ jobs:
             place:'Place / Work',amt:'Amount (₹)',date:'Date',note:'Note (optional)',
             tblHint:'Long press a cell to edit amount · Pinch with two fingers to zoom',
             machSec:'Machine Rent / Extra',addM:'+ Add Machine Rent',newM:'New Machine Rent',editM:'Rename',
-            waNum:'📲 WhatsApp (Saved No.)',othShare:'📤 Share',smsNum:'💬 SMS (Saved No.)',
-            noPhone:'No phone number saved! Tap ✎ to add a phone number.',
-            shTxt:'📝 Send as Text',shPdf:'📄 Send as PDF',shImg:'🖼️ Send as Image',
-            selSend:'Select who to include',
+            shTxt:'📝 Share as Text',shPdf:'📄 Share as PDF',shImg:'🖼️ Share as Image',
             settings:'Settings',lang:'Language',split:'Split amount equally',
             splitDesc:'On: ₹3600 split for 3 people gives ₹1200 each. Off: full amount for each person.',
             updTitle:'Update App',updDesc:'Downloads the latest APK. Tap to install; your data stays safe.',updBtn:'↓ Update App',
@@ -761,7 +745,6 @@ jobs:
            save();closeM();render();
           }
 
-          function fmtPh(phone){let p=String(phone||'').replace(/\D/g,'');if(p.length==10)p='91'+p;return p}
           function openExt(u){if(window.Abh)window.Abh.openUrl(u);else window.open(u,'_blank')}
           async function shareTxt(t){if(window.Abh){window.Abh.shareText(t);return}try{if(navigator.share)await navigator.share({text:t});else alert(t)}catch(e){}}
           const fnm=s=>String(s).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'report';
@@ -775,12 +758,6 @@ jobs:
            const subs=[...(c.subs||[]),...sIds].filter((v,i,a)=>a.indexOf(v)==i).map(getS).filter(s=>s&&sIds.has(s.id));
            const machs=[...(c.machines||[]),...mIds].filter((v,i,a)=>a.indexOf(v)==i).map(getM).filter(m=>m&&mIds.has(m.id));
            return {subs,machs};
-          }
-
-          function sUsed(s){
-           const cIds=new Set();
-           db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])cIds.add(c.id)}));
-           return [...cIds].map(getC).filter(Boolean);
           }
 
           function buildTxt(kind,id,selA,selB){
@@ -807,12 +784,10 @@ jobs:
             }
             return t;
            }else{
-            const s=getS(id),cset=new Set(selA),list=[];
-            let work=0;
-            db.contacts.forEach(c=>{if(cset.has(c.id))(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id]){const a=+e.cells[s.id].sAmt||0;work+=a;list.push({date:e.date,place:e.place,cname:c.name,amt:a})}})});
+            const s=getS(id),st=sStats(s),list=[];
+            db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])list.push({date:e.date,place:e.place,cname:c.name,amt:+e.cells[s.id].sAmt||0})}));
             list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-            const gave=(s.tx||[]).reduce((a,t)=>a+(t.dir=='gave'?+t.amt:0),0),got=(s.tx||[]).reduce((a,t)=>a+(t.dir=='got'?+t.amt:0),0),bal=rnd2(work-gave+got);
-            let t=`📒 ${s.name}${s.phone?' ('+s.phone+')':''}\n${T('fixedRate')}: ${inr(s.rate||0)}\n${T('total')}: ${inr(work)}\n${T('gave')}: ${inr(gave)}\n${T('got')}: ${inr(got)}\n${bal>=0?T('toGive'):T('toGet')}: ${inr(Math.abs(bal))}\n`;
+            let t=`📒 ${s.name}${s.phone?' ('+s.phone+')':''}\n${T('fixedRate')}: ${inr(s.rate||0)}\n${T('total')}: ${inr(st.work)}\n${T('gave')}: ${inr(st.gave)}\n${T('got')}: ${inr(st.got)}\n${st.bal>=0?T('toGive'):T('toGet')}: ${inr(Math.abs(st.bal))}\n`;
             if(list.length){t+=`\n--- ${T('entries')} ---\n`;list.forEach(x=>{t+=`${fd(x.date)} · ${x.place} (${x.cname}): ${inr(x.amt)}\n`})}
             if((s.tx||[]).length){t+=`\n--- ${T('cashSec')} ---\n`;s.tx.forEach(x=>{t+=`${fd(x.date)} · ${x.dir=='gave'?T('gave'):T('got')}${x.note?' ('+x.note+')':''}: ${inr(x.amt)}\n`})}
             return t;
@@ -868,17 +843,15 @@ jobs:
             }
             return {title:c.name,sub:[c.phone,fd(today())].filter(Boolean).join(' · '),name:c.name,nCols,items};
            }else{
-            const s=getS(id),cset=new Set(selA),list=[];
-            let work=0;
-            db.contacts.forEach(c=>{if(cset.has(c.id))(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id]){const a=+e.cells[s.id].sAmt||0;work+=a;list.push({date:e.date,place:e.place,cname:c.name,amt:a})}})});
-            list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-            const gave=(s.tx||[]).reduce((a,t)=>a+(t.dir=='gave'?+t.amt:0),0),got=(s.tx||[]).reduce((a,t)=>a+(t.dir=='got'?+t.amt:0),0),bal=rnd2(work-gave+got);
+            const s=getS(id),st=sStats(s),list=[];
+            db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])list.push({date:e.date,place:e.place,cname:c.name,amt:+e.cells[s.id].sAmt||0})}));
+            list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
             items.push({t:'sum',rows:[[T('fixedRate'),inr(s.rate||0),'#0f172a']]});
             items.push({t:'sum',rows:[
-             [T('total'),inr(work),'#0f172a'],
-             [T('gave'),inr(gave),'#c62828'],
-             [T('got'),inr(got),'#0f8a3c'],
-             [bal>=0?T('toGive'):T('toGet'),inr(Math.abs(bal)),bal>=0?'#c62828':'#0f8a3c',1]
+             [T('total'),inr(st.work),'#0f172a'],
+             [T('gave'),inr(st.gave),'#c62828'],
+             [T('got'),inr(st.got),'#0f8a3c'],
+             [st.bal>=0?T('toGive'):T('toGet'),inr(Math.abs(st.bal)),st.bal>=0?'#c62828':'#0f8a3c',1]
             ]});
             if(list.length){
              items.push({t:'sec',txt:T('entries')});
@@ -1008,69 +981,28 @@ jobs:
 
           function shareMod(kind,id){
            const obj=kind=='c'?getC(id):getS(id);if(!obj)return;
-           let picks='';
-           if(kind=='c'){
-            const u=cUsed(obj);
-            if(u.subs.length||u.machs.length){
-             picks=`<label>${esc(T('selSend'))}</label>`+
-              u.subs.map(s=>`<label class=chk><input type=checkbox class=shs value="${s.id}" checked><span>${esc(s.name)}</span></label>`).join('')+
-              u.machs.map(m=>`<label class=chk><input type=checkbox class=shm value="${m.id}" checked><span>${esc(m.name)}</span></label>`).join('');
-            }
-           }else{
-            const cs=sUsed(obj);
-            if(cs.length>1){
-             picks=`<label>${esc(T('selSend'))}</label>`+
-              cs.map(c=>`<label class=chk><input type=checkbox class=shs value="${c.id}" checked><span>${esc(c.name)}</span></label>`).join('');
-            }
-           }
            modal(`<h3>${esc(T('share'))}</h3><span class=sub>${esc(obj.name)}${obj.phone?' · '+esc(obj.phone):''}</span>
-            ${picks}
-            <div class=sbox><b>${esc(T('shPdf'))}</b><div class=b2>
-             <button class="btn g" onclick="doShare('${kind}','${id}','pdf',1)">${esc(T('waNum'))}</button>
-             <button class="btn s" onclick="doShare('${kind}','${id}','pdf',0)">${esc(T('othShare'))}</button>
-            </div></div>
-            <div class=sbox><b>${esc(T('shImg'))}</b><div class=b2>
-             <button class="btn g" onclick="doShare('${kind}','${id}','img',1)">${esc(T('waNum'))}</button>
-             <button class="btn s" onclick="doShare('${kind}','${id}','img',0)">${esc(T('othShare'))}</button>
-            </div></div>
-            <div class=sbox><b>${esc(T('shTxt'))}</b><div class=b2>
-             <button class="btn g" onclick="doShare('${kind}','${id}','txt',1)">${esc(T('waNum'))}</button>
-             <button class="btn s" onclick="doShare('${kind}','${id}','txt',0)">${esc(T('othShare'))}</button>
-            </div></div>
-            <button class="btn o" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','sms',1)">${esc(T('smsNum'))}</button>
+            <button class=btn style="margin-bottom:8px" onclick="doShare('${kind}','${id}','pdf')">${esc(T('shPdf'))}</button>
+            <button class="btn g" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','img')">${esc(T('shImg'))}</button>
+            <button class="btn o" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','txt')">${esc(T('shTxt'))}</button>
             <button class="btn s" onclick="closeM()">${esc(T('cancel'))}</button>`);
           }
 
-          function doShare(kind,id,fmt,toNum){
+          function doShare(kind,id,fmt){
            const obj=kind=='c'?getC(id):getS(id);if(!obj)return;
-           const ph=fmtPh(obj.phone);
-           if(toNum&&!ph)return alert(T('noPhone'));
-           let selA=[...document.querySelectorAll('.shs:checked')].map(x=>x.value);
-           const selB=[...document.querySelectorAll('.shm:checked')].map(x=>x.value);
-           if(kind=='s'&&!document.querySelector('.shs'))selA=sUsed(obj).map(c=>c.id);
+           let selA=[],selB=[];
+           if(kind=='c'){const u=cUsed(obj);selA=u.subs.map(s=>s.id);selB=u.machs.map(m=>m.id)}
            closeM();
            if(fmt=='txt'){
-            const txt=buildTxt(kind,id,selA,selB);
-            if(toNum)openExt('https://wa.me/'+ph+'?text='+encodeURIComponent(txt));
-            else shareTxt(txt);
-           }else if(fmt=='sms'){
-            openExt('sms:+'+ph+'?body='+encodeURIComponent(buildTxt(kind,id,selA,selB)));
+            shareTxt(buildTxt(kind,id,selA,selB));
            }else if(fmt=='pdf'){
             const sp=buildSpec(kind,id,selA,selB),r=renderPdfPages(sp),name='ABH-'+fnm(sp.name)+'-'+today()+'.pdf',data=b64(mkPdf(r.pgs,r.W,r.H));
-            if(window.Abh){
-             if(toNum)window.Abh.shareFileToWa(name,data,'application/pdf',true,ph);
-             else window.Abh.shareFile(name,data,'application/pdf',true);
-            }else{
-             const a=document.createElement('a');a.href='data:application/pdf;base64,'+data;a.download=name;a.click();
-            }
+            if(window.Abh)window.Abh.shareFile(name,data,'application/pdf',true);
+            else{const a=document.createElement('a');a.href='data:application/pdf;base64,'+data;a.download=name;a.click()}
            }else if(fmt=='img'){
             const sp=buildSpec(kind,id,selA,selB),name='ABH-'+fnm(sp.name)+'-'+today()+'.jpg',data=renderImg(sp).split(',')[1];
-            if(window.Abh){
-             if(toNum)window.Abh.shareFileToWa(name,data,'image/jpeg',true,ph);
-             else window.Abh.shareFile(name,data,'image/jpeg',true);
-            }else{
-             const a=document.createElement('a');a.href='data:image/jpeg;base64,'+data;a.download=name;a.click();
-            }
+            if(window.Abh)window.Abh.shareFile(name,data,'image/jpeg',true);
+            else{const a=document.createElement('a');a.href='data:image/jpeg;base64,'+data;a.download=name;a.click()}
            }
           }
 
@@ -1359,33 +1291,6 @@ jobs:
                 i.putExtra(Intent.EXTRA_STREAM, u);
                 i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 act.runOnUiThread(() -> act.startActivity(Intent.createChooser(i, name)));
-              } catch (Exception e) {}
-            }
-
-            @JavascriptInterface public void shareFileToWa(String name, String data, String mime, boolean isB64, String phone) {
-              try {
-                File f = new File(act.getCacheDir(), name);
-                byte[] bytes = isB64 ? Base64.decode(data, Base64.DEFAULT) : data.getBytes(StandardCharsets.UTF_8);
-                try (FileOutputStream fos = new FileOutputStream(f)) { fos.write(bytes); }
-                Uri u = FileProvider.getUriForFile(act, "com.abh.book.fileprovider", f);
-                Intent i = new Intent(Intent.ACTION_SEND);
-                i.setType(mime);
-                i.putExtra(Intent.EXTRA_STREAM, u);
-                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                String digits = phone == null ? "" : phone.replaceAll("\\D", "");
-                if (digits.length() == 10) digits = "91" + digits;
-                if (digits.length() >= 10) i.putExtra("jid", digits + "@s.whatsapp.net");
-                i.setPackage("com.whatsapp");
-                act.runOnUiThread(() -> {
-                  try { act.startActivity(i); }
-                  catch (Exception e) {
-                    try { i.setPackage("com.whatsapp.w4b"); act.startActivity(i); }
-                    catch (Exception e2) {
-                      i.setPackage(null); i.removeExtra("jid");
-                      act.startActivity(Intent.createChooser(i, name));
-                    }
-                  }
-                });
               } catch (Exception e) {}
             }
 
