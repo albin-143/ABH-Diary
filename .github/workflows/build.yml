@@ -164,15 +164,14 @@ jobs:
           .tabs .on{color:#fff;border-color:var(--a)}
           .wrap{padding:12px 14px}
           .card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0f172a12}
-          .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
           .sr{display:flex;justify-content:space-between;align-items:center;padding:3px 0;font-size:16px}
           .sr.big{padding-top:10px;margin-top:8px;border-top:1px solid var(--l);font-size:18px;font-weight:700}
           .g{color:var(--g)}.r{color:var(--r)}.m{color:var(--m)}
           .search{width:100%;background:#fff;border:0;border-radius:14px;padding:13px 16px;font:inherit;box-shadow:0 1px 4px #0f172a12;margin-bottom:12px;outline:none}
           .li{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 4px #0f172a10}
           .av{width:44px;height:44px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;flex:none}
-          .mid{flex:1;min-width:0}.mid b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mid small{color:var(--m);font-size:13px}
-          .amt{text-align:right}.amt b{display:block;font-size:16px}.amt small{color:var(--m);font-size:13px}
+          .mid{flex:1;min-width:0}.mid b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mid small{color:var(--m);font-size:12.5px}
+          .amt{text-align:right}.amt b{display:block;font-size:16px}.amt small{color:var(--m);font-size:12.5px}
           .b2{display:flex;gap:10px;margin-bottom:10px}
           .btn{width:100%;border:0;border-radius:12px;padding:13px 14px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--b)}
           .btn.r{background:var(--r);color:#fff}.btn.g{background:var(--g);color:#fff}
@@ -180,15 +179,17 @@ jobs:
           .btn.o{background:#fff;color:var(--bd);border:1.5px solid #cbd5e1}
           .b2 .btn{flex:1}
           .fab{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);background:var(--bd);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 4px 14px #0f172a33;z-index:8}
-          .tblw{overflow-x:auto;background:#fff;margin:8px -14px 14px;border-top:1.5px solid #3b60a6;border-bottom:1.5px solid #3b60a6}
-          table{border-collapse:collapse;width:max-content;min-width:100%}
-          th,td{border:1px solid #3b60a6;padding:10px 12px;text-align:center;min-width:108px;vertical-align:middle}
-          th{background:#f8fafc;font-weight:700;font-size:14px}
-          th .tot{display:block;color:var(--bd);font-size:16px;margin-top:4px}
-          td.rtot{background:#f8fafc;font-weight:700;color:var(--bd);font-size:15px}
-          td .pl{display:block;font-size:13px;color:var(--t)}
-          td .am{display:block;font-size:15px;font-weight:700;color:var(--t);margin:2px 0}
-          td .dt{display:block;font-size:12px;color:var(--m)}
+          .tblw{overflow:auto;background:#fff;margin:6px -14px 12px;border-top:1.5px solid #3b60a6;border-bottom:1.5px solid #3b60a6;--z:1;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+          table{border-collapse:collapse;table-layout:fixed;width:max-content}
+          th,td{border:1px solid #3b60a6;width:calc(82px * var(--z));min-width:calc(82px * var(--z));max-width:calc(82px * var(--z));height:calc(52px * var(--z));padding:calc(4px * var(--z));text-align:center;vertical-align:middle;overflow:hidden}
+          th{background:#f8fafc;font-weight:700;font-size:calc(11px * var(--z));line-height:1.15}
+          th .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+          th .tot{display:block;color:var(--bd);font-size:calc(12.5px * var(--z));margin-top:calc(3px * var(--z));white-space:nowrap}
+          td.rtot{background:#f8fafc;font-weight:700;color:var(--bd)}
+          td .pl{display:block;font-size:calc(10.5px * var(--z));color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+          td .am{display:block;font-size:calc(12.5px * var(--z));font-weight:700;color:var(--t);margin:calc(1.5px * var(--z)) 0;white-space:nowrap}
+          td .dt{display:block;font-size:calc(9.5px * var(--z));color:var(--m);white-space:nowrap}
+          .hint{font-size:12px;color:var(--m);text-align:center;margin-top:4px}
           .sec{font-size:14px;font-weight:700;color:var(--m);margin:14px 0 8px}
           .ent{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px #0f172a10}
           .ent b{display:block;font-size:15px}.ent small{color:var(--m);font-size:13px}
@@ -224,6 +225,7 @@ jobs:
             fixedRate:'நிர்ணயித்த தொகை (₹)',cAmt:'தொடர்பு தொகை (₹)',sAmt:'துணைத் தொடர்பு தொகை (₹)',
             cancel:'ரத்து',save:'சேமி',del:'நீக்கு',name:'பெயர்',phone:'மொபைல் எண்',pickC:'📇 Contacts-ல் இருந்து தேர்வு',
             place:'இடம் / வேலை',amt:'தொகை (₹)',date:'தேதி',note:'குறிப்பு (விரும்பினால்)',
+            tblHint:'கட்டத்தை அழுத்திப் பிடித்தால் தொகை மாற்றலாம் · இரு விரலால் Zoom செய்யலாம்',
             settings:'அமைப்புகள்',lang:'மொழி',split:'தொகையைப் பிரித்துக் கொடு',
             splitDesc:'On: ₹3600 கொடுத்து 3 பேரைத் தேர்ந்தால் ஒவ்வொருவருக்கும் ₹1200. Off: கொடுத்த தொகை ஒவ்வொருவருக்கும்.',
             updTitle:'செயலியைப் புதுப்பி',updDesc:'புதிய APK பதிவிறங்கும். அதைத் தொட்டு நிறுவவும்; தரவு அழியாது.',updBtn:'↓ செயலியைப் புதுப்பி',
@@ -244,6 +246,7 @@ jobs:
             fixedRate:'Nirnayitha Thogai (₹)',cAmt:'Contact Thogai (₹)',sAmt:'Sub Contact Thogai (₹)',
             cancel:'Rathu',save:'Save',del:'Neekku',name:'Peyar',phone:'Mobile Number',pickC:'📇 Contacts la irunthu eduthuko',
             place:'Idam / Velai',amt:'Thogai (₹)',date:'Thethi',note:'Kurippu (viruppam)',
+            tblHint:'Kattathai azhuthi pidicha thogai maathalam · 2 viralal Zoom pannalam',
             settings:'Settings',lang:'Mozhi (Language)',split:'Thogaiyai pirithu kodu',
             splitDesc:'On: ₹3600 kuduthu 3 pera select panna ovvoruvarukkum ₹1200. Off: kudutha thogai ovvoruvarukkum.',
             updTitle:'App Update pannu',updDesc:'Puthiya APK download aagum. Athai thatti install pannunga; data azhiyathu.',updBtn:'↓ App Update pannu',
@@ -264,6 +267,7 @@ jobs:
             fixedRate:'Fixed Rate (₹)',cAmt:'Contact Amount (₹)',sAmt:'Sub-contact Amount (₹)',
             cancel:'Cancel',save:'Save',del:'Delete',name:'Name',phone:'Phone Number',pickC:'📇 Pick from Contacts',
             place:'Place / Work',amt:'Amount (₹)',date:'Date',note:'Note (optional)',
+            tblHint:'Long press a cell to edit amount · Pinch with two fingers to zoom',
             settings:'Settings',lang:'Language',split:'Split amount equally',
             splitDesc:'On: ₹3600 split for 3 people gives ₹1200 each. Off: full amount for each person.',
             updTitle:'Update App',updDesc:'Downloads the latest APK. Tap to install; your data stays safe.',updBtn:'↓ Update App',
@@ -315,6 +319,17 @@ jobs:
            const got=(s.tx||[]).reduce((a,t)=>a+(t.dir=='got'?+t.amt:0),0);
            return {work:rnd2(work),gave:rnd2(gave),got:rnd2(got),bal:rnd2(work-gave+got)};
           }
+          function lastDate(isC,x){
+           let d=x.date||'';
+           if(isC){
+            (x.entries||[]).forEach(e=>{if(e.date>d)d=e.date});
+            (x.tx||[]).forEach(t=>{if(t.date>d)d=t.date});
+           }else{
+            db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[x.id]&&e.date>d)d=e.date}));
+            (x.tx||[]).forEach(t=>{if(t.date>d)d=t.date});
+           }
+           return d?fd(d):'';
+          }
           function splitCalc(total,n){
            const tc=Math.round((+total||0)*100),b=Math.floor(tc/n),r=tc-b*n;
            return Array.from({length:n},(_,i)=>(b+(i==0?r:0))/100);
@@ -346,8 +361,9 @@ jobs:
            const items=isC?db.contacts:db.subs;
            const L=items.filter(x=>(x.name+(x.phone||'')).toLowerCase().includes(q));
            $('#list').innerHTML=L.map(x=>{
-            const st=isC?cStats(x):sStats(x);
-            const sub=isC?(x.phone||''):((x.phone?x.phone+' · ':'')+inr(x.rate||0));
+            const st=isC?cStats(x):sStats(x),dt=lastDate(isC,x);
+            const parts=isC?[x.phone,dt]:[x.phone,inr(x.rate||0),dt];
+            const sub=parts.filter(Boolean).join(' · ');
             return `<div class=li onclick="go('${isC?'c':'s'}','${x.id}')">
              <div class=av style="background:${avCol(x.name)}">${esc(x.name.slice(0,1).toUpperCase())}</div>
              <div class=mid><b>${esc(x.name)}</b><small>${esc(sub)}</small></div>
@@ -383,7 +399,7 @@ jobs:
            const n=$('#cn').value.trim(),p=$('#cp').value.trim();
            if(!n)return alert(T('name'));
            if(cid){const c=getC(cid);c.name=n;c.phone=p;save();closeM();render()}
-           else{const c={id:uid(),name:n,phone:p,subs:db.subs.map(s=>s.id),entries:[],tx:[]};db.contacts.push(c);save();closeM();go('c',c.id)}
+           else{const c={id:uid(),name:n,phone:p,date:today(),subs:db.subs.map(s=>s.id),entries:[],tx:[]};db.contacts.push(c);save();closeM();go('c',c.id)}
           }
           function delC(cid){if(!confirm(T('del')+'?'))return;db.contacts=db.contacts.filter(x=>x.id!=cid);save();closeM();go('home')}
 
@@ -405,7 +421,7 @@ jobs:
            if(!n)return alert(T('name'));
            if(sid){const s=getS(sid);s.name=n;s.phone=p;s.rate=r;save();closeM();render()}
            else{
-            const s={id:uid(),name:n,phone:p,rate:r,tx:[]};db.subs.push(s);
+            const s={id:uid(),name:n,phone:p,rate:r,date:today(),tx:[]};db.subs.push(s);
             if(v.s=='c'&&v.id){const c=getC(v.id);if(c&&!c.subs.includes(s.id))c.subs.push(s.id)}
             save();closeM();render();
            }
@@ -424,8 +440,9 @@ jobs:
            const colTot={};linked.forEach(s=>colTot[s.id]=0);
            const rows=[...(c.entries||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
            rows.forEach(e=>linked.forEach(s=>{if(e.cells&&e.cells[s.id])colTot[s.id]+=+(e.cells[s.id].cAmt||0)}));
+           const dt=lastDate(true,c);
            app.innerHTML=`<div class=top>
-            <div class=hdr><button class=ic onclick="go('home')">←</button><h1>${esc(c.name)}<small>${esc(c.phone||'')}</small></h1><button class=ic onclick="addCModal('${c.id}')">✎</button></div>
+            <div class=hdr><button class=ic onclick="go('home')">←</button><h1>${esc(c.name)}<small>${esc([c.phone,dt].filter(Boolean).join(' · '))}</small></h1><button class=ic onclick="addCModal('${c.id}')">✎</button></div>
            </div>
            <div class=wrap>
             <div class=card>
@@ -438,30 +455,69 @@ jobs:
              <button class="btn r" onclick="txModal('c','${c.id}','gave')">${esc(T('gave'))}</button>
              <button class="btn g" onclick="txModal('c','${c.id}','got')">${esc(T('got'))}</button>
             </div>
-            <button class="btn s" style="margin-bottom:10px" onclick="linkSubsModal('${c.id}')">${esc(T('addS'))}</button>
-            ${linked.length?`<div class=tblw><table>
-             <tr><th>${esc(T('total'))}<span class=tot>${inr(st.work)}</span></th>${linked.map(s=>`<th>${esc(s.name)}<span class=tot>${inr(colTot[s.id])}</span></th>`).join('')}</tr>
-             ${rows.map(e=>`<tr><td class=rtot onclick="editRowModal('${c.id}','${e.id}')">${inr(rowTot(e))}</td>${linked.map(s=>{
+            <button class="btn s" style="margin-bottom:6px" onclick="linkSubsModal('${c.id}')">${esc(T('addS'))}</button>
+            ${linked.length?`<div class=hint>${esc(T('tblHint'))}</div><div id=tblw class=tblw oncontextmenu="return false"><table>
+             <tr><th><div class=nm>${esc(T('total'))}</div><span class=tot>${inr(st.work)}</span></th>${linked.map(s=>`<th onclick="go('s','${s.id}')"><div class=nm>${esc(s.name)}</div><span class=tot>${inr(colTot[s.id])}</span></th>`).join('')}</tr>
+             ${rows.map(e=>`<tr><td class=rtot onclick="editRowModal('${c.id}','${e.id}')"><span class=pl>${esc(e.place)}</span><span class=am>${inr(rowTot(e))}</span><span class=dt>${fd(e.date)}</span></td>${linked.map(s=>{
               const cell=e.cells&&e.cells[s.id];
-              return cell?`<td onclick="cellModal('${c.id}','${e.id}','${s.id}')"><span class=pl>${esc(e.place)}</span><span class=am>${inr(cell.cAmt)}</span><span class=dt>${fd(e.date)}</span></td>`:`<td onclick="cellModal('${c.id}','${e.id}','${s.id}')"></td>`;
+              return `<td data-cid="${c.id}" data-eid="${e.id}" data-sid="${s.id}">${cell?`<span class=pl>${esc(e.place)}</span><span class=am>${inr(cell.cAmt)}</span><span class=dt>${fd(e.date)}</span>`:`<span class=dt>${fd(e.date)}</span>`}</td>`;
              }).join('')}</tr>`).join('')}
             </table></div>`:''}
             ${(c.tx||[]).length?`<div class=sec>${esc(T('cashSec'))}</div>${[...c.tx].reverse().map(t=>`<div class=ent onclick="txModal('c','${c.id}','${t.dir}','${t.id}')"><div><b>${esc(t.dir=='gave'?T('gave'):T('got'))}</b><small>${fd(t.date)}${t.note?' · '+esc(t.note):''}</small></div><b class="${t.dir=='gave'?'r':'g'}">${inr(t.amt)}</b></div>`).join('')}`:''}
             <button class="btn s" style="margin-top:8px" onclick="shareContact('${c.id}')">${esc(T('share'))}</button>
            </div>
            <button class=fab onclick="addWorkModal('${c.id}')">${esc(T('addPlace'))}</button>`;
+           const tw=$('#tblw');
+           if(tw){
+            let z=parseFloat(localStorage.abh_zoom)||1;
+            tw.style.setProperty('--z',z);
+            let pz={on:false,d0:0,z0:z},lpt=0,lx=0,ly=0;
+            const dist=ts=>Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
+            tw.addEventListener('touchstart',e=>{
+             if(e.touches.length===2){
+              clearTimeout(lpt);lpt=0;
+              pz={on:true,d0:dist(e.touches),z0:z};
+              e.preventDefault();
+             }else if(e.touches.length===1){
+              lx=e.touches[0].clientX;ly=e.touches[0].clientY;
+              const td=e.target.closest('[data-cid]');
+              if(td){
+               lpt=setTimeout(()=>{
+                lpt=0;
+                if(navigator.vibrate)navigator.vibrate(35);
+                cellModal(td.dataset.cid,td.dataset.eid,td.dataset.sid);
+               },480);
+              }
+             }
+            },{passive:false});
+            tw.addEventListener('touchmove',e=>{
+             if(pz.on&&e.touches.length===2){
+              e.preventDefault();
+              z=Math.min(2.2,Math.max(0.5,pz.z0*(dist(e.touches)/pz.d0)));
+              tw.style.setProperty('--z',z.toFixed(3));
+             }else if(lpt&&e.touches.length===1){
+              if(Math.abs(e.touches[0].clientX-lx)>8||Math.abs(e.touches[0].clientY-ly)>8){clearTimeout(lpt);lpt=0}
+             }
+            },{passive:false});
+            const endT=e=>{
+             clearTimeout(lpt);lpt=0;
+             if(pz.on&&(!e.touches||e.touches.length<2)){pz.on=false;localStorage.abh_zoom=z.toFixed(3)}
+            };
+            tw.addEventListener('touchend',endT);
+            tw.addEventListener('touchcancel',endT);
+           }
           }
 
           function sView(){
            const s=getS(v.id);if(!s)return go('home');
-           const st=sStats(s);
+           const st=sStats(s),dt=lastDate(false,s);
            const list=[];
            db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{
             if(e.cells&&e.cells[s.id])list.push({cid:c.id,cname:c.name,eid:e.id,place:e.place,date:e.date,sAmt:e.cells[s.id].sAmt});
            }));
            list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
            app.innerHTML=`<div class=top>
-            <div class=hdr><button class=ic onclick="go('home')">←</button><h1>${esc(s.name)}<small>${esc(s.phone||'')}</small></h1><button class=ic onclick="addSModal('${s.id}')">✎</button></div>
+            <div class=hdr><button class=ic onclick="go('home')">←</button><h1>${esc(s.name)}<small>${esc([s.phone,dt].filter(Boolean).join(' · '))}</small></h1><button class=ic onclick="addSModal('${s.id}')">✎</button></div>
            </div>
            <div class=wrap>
             <div class=card><div class=sr><span>${esc(T('fixedRate'))}</span><b>${inr(s.rate||0)}</b></div></div>
