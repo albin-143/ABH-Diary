@@ -174,7 +174,7 @@ jobs:
           .amt{text-align:right}.amt b{display:block;font-size:16px}.amt small{color:var(--m);font-size:12.5px}
           .b2{display:flex;gap:10px;margin-bottom:10px}
           .btn{width:100%;border:0;border-radius:12px;padding:13px 14px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--b)}
-          .btn.r{background:var(--r);color:#fff}.btn.g{background:var(--g);color:#fff}
+          .btn.r{background:var(--r);color:#fff}.btn.g{background:var(--g);color:#fff}.btn.p{background:#d97706;color:#fff}
           .btn.s{background:#e2e8f0;color:var(--bd)}
           .btn.o{background:#fff;color:var(--bd);border:1.5px solid #cbd5e1}
           .b2 .btn{flex:1}
@@ -224,8 +224,9 @@ jobs:
           const L={
            ta:{
             app:'ABH Diary',contacts:'தொடர்புகள்',subs:'துணைத் தொடர்புகள்',total:'மொத்தம்',toGet:'வர வேண்டியது',toGive:'கொடுக்க வேண்டியது',
-            gave:'கொடுத்தது',got:'வாங்கினது',search:'தேடு (பெயர் / எண்)',addC:'+ தொடர்பு சேர்',addS:'+ துணைத் தொடர்பு',
-            addPlace:'+ இடம் / தொகை',share:'↗ பகிர்',entries:'பதிவுகள்',cashSec:'கொடுத்தது / வாங்கினது',
+            gave:'கொடுத்தது',got:'வாங்கினது',porul:'பொருள் வாங்குன காசு',itemNote:'பொருள் பெயர் / குறிப்பு',
+            search:'தேடு (பெயர் / எண்)',addC:'+ தொடர்பு சேர்',addS:'+ துணைத் தொடர்பு',
+            addPlace:'+ இடம் / தொகை',share:'↗ பகிர்',entries:'பதிவுகள்',cashSec:'கொடுத்தது / வாங்கினது / பொருள்',
             fixedRate:'நிர்ணயித்த தொகை (₹)',cAmt:'தொடர்பு தொகை (₹)',sAmt:'துணைத் தொடர்பு தொகை (₹)',
             cancel:'ரத்து',save:'சேமி',del:'நீக்கு',name:'பெயர்',phone:'மொபைல் எண்',pickC:'📇 Contacts-ல் இருந்து தேர்வு',
             place:'இடம் / வேலை',amt:'தொகை (₹)',date:'தேதி',note:'குறிப்பு (விரும்பினால்)',
@@ -246,8 +247,9 @@ jobs:
            },
            tn:{
             app:'ABH Diary',contacts:'Contacts',subs:'Sub Contacts',total:'Moththam',toGet:'Vara Vendiyathu',toGive:'Kodukka Vendiyathu',
-            gave:'Koduthathu',got:'Vaanginathu',search:'Thedu (Peyar / En)',addC:'+ Contact Ser',addS:'+ Sub Contact',
-            addPlace:'+ Idam / Thogai',share:'↗ Share',entries:'Pathivugal',cashSec:'Koduthathu / Vaanginathu',
+            gave:'Koduthathu',got:'Vaanginathu',porul:'Porul vaanguna kaasu',itemNote:'Porul peyar / kurippu',
+            search:'Thedu (Peyar / En)',addC:'+ Contact Ser',addS:'+ Sub Contact',
+            addPlace:'+ Idam / Thogai',share:'↗ Share',entries:'Pathivugal',cashSec:'Koduthathu / Vaanginathu / Porul',
             fixedRate:'Nirnayitha Thogai (₹)',cAmt:'Contact Thogai (₹)',sAmt:'Sub Contact Thogai (₹)',
             cancel:'Rathu',save:'Save',del:'Neekku',name:'Peyar',phone:'Mobile Number',pickC:'📇 Contacts la irunthu eduthuko',
             place:'Idam / Velai',amt:'Thogai (₹)',date:'Thethi',note:'Kurippu (viruppam)',
@@ -268,8 +270,9 @@ jobs:
            },
            en:{
             app:'ABH Diary',contacts:'Contacts',subs:'Sub-contacts',total:'Total',toGet:'To Receive',toGive:'To Pay',
-            gave:'Gave',got:'Got',search:'Search (Name / Number)',addC:'+ Add Contact',addS:'+ Add Sub-contact',
-            addPlace:'+ Place / Amount',share:'↗ Share',entries:'Entries',cashSec:'Gave / Got',
+            gave:'Gave',got:'Got',porul:'Material Purchase',itemNote:'Item name / Note',
+            search:'Search (Name / Number)',addC:'+ Add Contact',addS:'+ Add Sub-contact',
+            addPlace:'+ Place / Amount',share:'↗ Share',entries:'Entries',cashSec:'Gave / Got / Materials',
             fixedRate:'Fixed Rate (₹)',cAmt:'Contact Amount (₹)',sAmt:'Sub-contact Amount (₹)',
             cancel:'Cancel',save:'Save',del:'Delete',name:'Name',phone:'Phone Number',pickC:'📇 Pick from Contacts',
             place:'Place / Work',amt:'Amount (₹)',date:'Date',note:'Note (optional)',
@@ -302,12 +305,13 @@ jobs:
           db.settings=db.settings||{};
           const T=k=>(L[db.lang]||L.ta)[k]||k;
 
-          let v={s:'home',tab:'c',id:null,q:''},bt,dcancel=0;
+          let v={s:'home',tab:'c',id:null,q:''},hist=[],bt,dcancel=0;
           const cnt=d=>(d.contacts?d.contacts.length:0)+(d.subs?d.subs.length:0);
           const count=()=>cnt(db);
           const bk=()=>JSON.stringify({app:'ABH Diary',date:new Date().toISOString(),lang:db.lang,split:db.split,contacts:db.contacts,subs:db.subs,machines:db.machines},null,1);
           function save(){localStorage.abh_diary=JSON.stringify(db);clearTimeout(bt);if(db.settings.rt)bt=setTimeout(()=>driveBackup(true),8000)}
-          function go(s,id){v.s=s;v.id=id||null;render()}
+          function go(s,id,push){if(s=='home')hist=[];else if(push)hist.push({s:v.s,id:v.id});v.s=s;v.id=id||null;render()}
+          function goBack(){if(hist.length){const p=hist.pop();v.s=p.s;v.id=p.id;render()}else if(v.s!='home')go('home')}
           function render(){v.s=='home'?home():v.s=='c'?cView():v.s=='s'?sView():sets();scrollTo(0,0)}
           function modal(h){closeM();const d=document.createElement('div');d.id='m';d.innerHTML='<div class="sh">'+h+'</div>';d.onclick=e=>{if(e.target==d)closeM()};document.body.appendChild(d)}
           function closeM(){const m=$('#m');if(m)m.remove()}
@@ -324,7 +328,8 @@ jobs:
            const work=(c.entries||[]).reduce((a,e)=>a+rowTot(e),0);
            const gave=(c.tx||[]).reduce((a,t)=>a+(t.dir=='gave'?+t.amt:0),0);
            const got=(c.tx||[]).reduce((a,t)=>a+(t.dir=='got'?+t.amt:0),0);
-           return {work:rnd2(work),gave:rnd2(gave),got:rnd2(got),bal:rnd2(work+gave-got)};
+           const porul=(c.tx||[]).reduce((a,t)=>a+(t.dir=='porul'?+t.amt:0),0);
+           return {work:rnd2(work),gave:rnd2(gave),got:rnd2(got),porul:rnd2(porul),bal:rnd2(work+gave+porul-got)};
           }
           function sStats(s){
            let work=0;
@@ -355,7 +360,7 @@ jobs:
            if(isC)db.contacts.forEach(c=>{const st=cStats(c);totWork+=st.work;totBal+=st.bal});
            else db.subs.forEach(s=>{const st=sStats(s);totWork+=st.work;totBal+=st.bal});
            app.innerHTML=`<div class=top>
-            <div class=hdr><h1>${esc(T('app'))}</h1><button class=ic onclick="go('set')">⚙</button></div>
+            <div class=hdr><h1>${esc(T('app'))}</h1><button class=ic onclick="go('set',null,1)">⚙</button></div>
             <div class=tabs><div class="${isC?'on':''}" onclick="v.tab='c';home()">${esc(T('contacts'))}</div><div class="${!isC?'on':''}" onclick="v.tab='s';home()">${esc(T('subs'))}</div></div>
            </div>
            <div class=wrap>
@@ -378,7 +383,7 @@ jobs:
             const st=isC?cStats(x):sStats(x),dt=lastDate(isC,x);
             const parts=isC?[x.phone,dt]:[x.phone,inr(x.rate||0),dt];
             const sub=parts.filter(Boolean).join(' · ');
-            return `<div class=li onclick="go('${isC?'c':'s'}','${x.id}')">
+            return `<div class=li onclick="go('${isC?'c':'s'}','${x.id}',1)">
              <div class=av style="background:${avCol(x.name)}">${esc(x.name.slice(0,1).toUpperCase())}</div>
              <div class=mid><b>${esc(x.name)}</b><small>${esc(sub)}</small></div>
              <div class=amt><b class="${st.bal>=0?'r':'g'}">${inr(Math.abs(st.bal))}</b><small>${esc(T('total'))} ${inr(st.work)}</small></div>
@@ -413,7 +418,7 @@ jobs:
            const n=$('#cn').value.trim(),p=$('#cp').value.trim();
            if(!n)return alert(T('name'));
            if(cid){const c=getC(cid);c.name=n;c.phone=p;save();closeM();render()}
-           else{const c={id:uid(),name:n,phone:p,date:today(),subs:db.subs.map(s=>s.id),machines:db.machines.map(m=>m.id),entries:[],tx:[]};db.contacts.push(c);save();closeM();go('c',c.id)}
+           else{const c={id:uid(),name:n,phone:p,date:today(),subs:db.subs.map(s=>s.id),machines:db.machines.map(m=>m.id),entries:[],tx:[]};db.contacts.push(c);save();closeM();go('c',c.id,1)}
           }
           function delC(cid){if(!confirm(T('del')+'?'))return;db.contacts=db.contacts.filter(x=>x.id!=cid);save();closeM();go('home')}
 
@@ -444,7 +449,7 @@ jobs:
            if(!confirm(T('del')+'?'))return;
            db.subs=db.subs.filter(x=>x.id!=sid);
            db.contacts.forEach(c=>{c.subs=(c.subs||[]).filter(x=>x!=sid);(c.entries||[]).forEach(e=>{if(e.cells)delete e.cells[sid]})});
-           save();closeM();go('home');
+           save();closeM();goBack();
           }
 
           function addMModal(mid,reopenCid){
@@ -491,22 +496,24 @@ jobs:
            });
            const dt=lastDate(true,c);
            app.innerHTML=`<div class=top>
-            <div class=hdr><button class=ic onclick="go('home')">←</button><h1>${esc(c.name)}<small>${esc([c.phone,dt].filter(Boolean).join(' · '))}</small></h1><button class=ic onclick="addCModal('${c.id}')">✎</button></div>
+            <div class=hdr><button class=ic onclick="goBack()">←</button><h1>${esc(c.name)}<small>${esc([c.phone,dt].filter(Boolean).join(' · '))}</small></h1><button class=ic onclick="addCModal('${c.id}')">✎</button></div>
            </div>
            <div class=wrap>
             <div class=card>
              <div class=sr><span>${esc(T('total'))}</span><b>${inr(st.work)}</b></div>
              <div class=sr><span>${esc(T('gave'))}</span><b class=r>${inr(st.gave)}</b></div>
              <div class=sr><span>${esc(T('got'))}</span><b class=g>${inr(st.got)}</b></div>
+             <div class=sr><span>${esc(T('porul'))}</span><b style="color:#d97706">${inr(st.porul)}</b></div>
              <div class="sr big"><span>${esc(st.bal>=0?T('toGet'):T('toGive'))}</span><b class="${st.bal>=0?'r':'g'}">${inr(Math.abs(st.bal))}</b></div>
             </div>
             <div class=b2>
              <button class="btn r" onclick="txModal('c','${c.id}','gave')">${esc(T('gave'))}</button>
              <button class="btn g" onclick="txModal('c','${c.id}','got')">${esc(T('got'))}</button>
             </div>
+            <button class="btn o" style="margin-bottom:10px;border-color:#d97706;color:#b45309;background:#fffbeb" onclick="txModal('c','${c.id}','porul')">🛒 ${esc(T('porul'))}</button>
             <button class="btn s" style="margin-bottom:6px" onclick="linkSubsModal('${c.id}')">${esc(T('addS'))}</button>
             ${(linked.length||machs.length)?`<div class=hint>${esc(T('tblHint'))}</div><div id=tblw class=tblw oncontextmenu="return false"><table>
-             <tr><th><div class=nm>${esc(T('total'))}</div><span class=tot>${inr(st.work)}</span></th>${linked.map(s=>`<th onclick="go('s','${s.id}')"><div class=nm>${esc(s.name)}</div><span class=tot>${inr(colTot[s.id])}</span></th>`).join('')}${machs.map(m=>`<th class=mhd onclick="addMModal('${m.id}','')"> <div class=nm>${esc(m.name)}</div><span class=tot>${inr(mTot[m.id])}</span></th>`).join('')}</tr>
+             <tr><th><div class=nm>${esc(T('total'))}</div><span class=tot>${inr(st.work)}</span></th>${linked.map(s=>`<th onclick="go('s','${s.id}',1)"><div class=nm>${esc(s.name)}</div><span class=tot>${inr(colTot[s.id])}</span></th>`).join('')}${machs.map(m=>`<th class=mhd onclick="addMModal('${m.id}','')"> <div class=nm>${esc(m.name)}</div><span class=tot>${inr(mTot[m.id])}</span></th>`).join('')}</tr>
              ${rows.map(e=>`<tr><td class=rtot onclick="editRowModal('${c.id}','${e.id}')"><span class=pl>${esc(e.place)}</span><span class=am>${inr(rowTot(e))}</span><span class=dt>${fd(e.date)}</span></td>${linked.map(s=>{
               const cell=e.cells&&e.cells[s.id];
               return `<td data-cid="${c.id}" data-eid="${e.id}" data-sid="${s.id}">${cell?`<span class=pl>${esc(e.place)}</span><span class=am>${inr(cell.cAmt)}</span><span class=dt>${fd(e.date)}</span>`:`<span class=dt>${fd(e.date)}</span>`}</td>`;
@@ -515,7 +522,12 @@ jobs:
               return `<td class=mc data-cid="${c.id}" data-eid="${e.id}" data-mid="${m.id}">${mv?`<span class=pl>${esc(e.place)}</span><span class=am>${inr(mv)}</span><span class=dt>${fd(e.date)}</span>`:`<span class=dt>${fd(e.date)}</span>`}</td>`;
              }).join('')}</tr>`).join('')}
             </table></div>`:''}
-            ${(c.tx||[]).length?`<div class=sec>${esc(T('cashSec'))}</div>${[...c.tx].reverse().map(t=>`<div class=ent onclick="txModal('c','${c.id}','${t.dir}','${t.id}')"><div><b>${esc(t.dir=='gave'?T('gave'):T('got'))}</b><small>${fd(t.date)}${t.note?' · '+esc(t.note):''}</small></div><b class="${t.dir=='gave'?'r':'g'}">${inr(t.amt)}</b></div>`).join('')}`:''}
+            ${(c.tx||[]).length?`<div class=sec>${esc(T('cashSec'))}</div>${[...c.tx].reverse().map(t=>{
+             const lb=t.dir=='gave'?T('gave'):t.dir=='got'?T('got'):T('porul');
+             const cl=t.dir=='gave'?'r':t.dir=='got'?'g':'';
+             const stc=t.dir=='porul'?'style="color:#d97706"':'';
+             return `<div class=ent onclick="txModal('c','${c.id}','${t.dir}','${t.id}')"><div><b>${esc(lb)}</b><small>${fd(t.date)}${t.note?' · '+esc(t.note):''}</small></div><b class="${cl}" ${stc}>${inr(t.amt)}</b></div>`;
+            }).join('')}`:''}
             <button class="btn s" style="margin-top:8px" onclick="shareContact('${c.id}')">${esc(T('share'))}</button>
            </div>
            <button class=fab onclick="addWorkModal('${c.id}')">${esc(T('addPlace'))}</button>`;
@@ -562,7 +574,7 @@ jobs:
           }
 
           function sView(){
-           const s=getS(v.id);if(!s)return go('home');
+           const s=getS(v.id);if(!s)return goBack();
            const st=sStats(s),dt=lastDate(false,s);
            const list=[];
            db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{
@@ -570,7 +582,7 @@ jobs:
            }));
            list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
            app.innerHTML=`<div class=top>
-            <div class=hdr><button class=ic onclick="go('home')">←</button><h1>${esc(s.name)}<small>${esc([s.phone,dt].filter(Boolean).join(' · '))}</small></h1><button class=ic onclick="addSModal('${s.id}')">✎</button></div>
+            <div class=hdr><button class=ic onclick="goBack()">←</button><h1>${esc(s.name)}<small>${esc([s.phone,dt].filter(Boolean).join(' · '))}</small></h1><button class=ic onclick="addSModal('${s.id}')">✎</button></div>
            </div>
            <div class=wrap>
             <div class=card><div class=sr><span>${esc(T('fixedRate'))}</span><b>${inr(s.rate||0)}</b></div></div>
@@ -706,11 +718,13 @@ jobs:
           function txModal(kind,pid,dir,tid){
            const obj=kind=='c'?getC(pid):getS(pid);
            const t=tid?(obj.tx||[]).find(x=>x.id==tid):null;
-           modal(`<h3>${esc(dir=='gave'?T('gave'):T('got'))}</h3><span class=sub>${esc(obj.name)}</span>
+           const lb=dir=='gave'?T('gave'):dir=='got'?T('got'):T('porul');
+           const bc=dir=='gave'?'r':dir=='got'?'g':'p';
+           modal(`<h3>${esc(lb)}</h3><span class=sub>${esc(obj.name)}</span>
             <label>${esc(T('amt'))}</label><input id=ta type=number inputmode=decimal value="${t?t.amt:''}">
             <label>${esc(T('date'))}</label><input id=td type=date value="${t?t.date:today()}">
-            <label>${esc(T('note'))}</label><input id=tn value="${esc(t?t.note:'')}">
-            <div class=b2><button class="btn s" onclick="closeM()">${esc(T('cancel'))}</button><button class="btn ${dir=='gave'?'r':'g'}" onclick="saveTx('${kind}','${pid}','${dir}','${tid||''}')">${esc(T('save'))}</button></div>
+            <label>${esc(dir=='porul'?T('itemNote'):T('note'))}</label><input id=tn value="${esc(t?t.note:'')}">
+            <div class=b2><button class="btn s" onclick="closeM()">${esc(T('cancel'))}</button><button class="btn ${bc}" onclick="saveTx('${kind}','${pid}','${dir}','${tid||''}')">${esc(T('save'))}</button></div>
             ${t?`<button class="btn r" style="margin-top:8px" onclick="delTx('${kind}','${pid}','${t.id}')">${esc(T('del'))}</button>`:''}`);
           }
           function saveTx(kind,pid,dir,tid){
@@ -731,8 +745,9 @@ jobs:
           async function shareTxt(t){if(window.Abh){window.Abh.shareText(t);return}try{if(navigator.share)await navigator.share({text:t});else alert(t)}catch(e){}}
           function shareContact(cid){
            const c=getC(cid),st=cStats(c);
-           let t=`📒 ${c.name}\n${T('total')}: ${inr(st.work)}\n${T('gave')}: ${inr(st.gave)}\n${T('got')}: ${inr(st.got)}\n${st.bal>=0?T('toGet'):T('toGive')}: ${inr(Math.abs(st.bal))}\n\n`;
+           let t=`📒 ${c.name}\n${T('total')}: ${inr(st.work)}\n${T('gave')}: ${inr(st.gave)}\n${T('got')}: ${inr(st.got)}\n${T('porul')}: ${inr(st.porul)}\n${st.bal>=0?T('toGet'):T('toGive')}: ${inr(Math.abs(st.bal))}\n\n`;
            (c.entries||[]).forEach(e=>{t+=`${fd(e.date)} · ${e.place}: ${inr(rowTot(e))}\n`});
+           (c.tx||[]).forEach(x=>{const lb=x.dir=='gave'?T('gave'):x.dir=='got'?T('got'):T('porul');t+=`${fd(x.date)} · ${lb}${x.note?' ('+x.note+')':''}: ${inr(x.amt)}\n`});
            shareTxt(t);
           }
           function shareSub(sid){
@@ -751,7 +766,7 @@ jobs:
 
           function sets(){
            const rt=db.settings.rt;
-           app.innerHTML=`<div class=top><div class=hdr><button class=ic onclick="go('home')">←</button><h1>${esc(T('settings'))}</h1></div></div>
+           app.innerHTML=`<div class=top><div class=hdr><button class=ic onclick="goBack()">←</button><h1>${esc(T('settings'))}</h1></div></div>
            <div class=wrap>
             <div class=card>
              <label>${esc(T('lang'))}</label>
@@ -856,7 +871,7 @@ jobs:
            }catch(e){if(!auto)alert('Drive error: '+e.message);return false}
           }
 
-          window.__onBack=()=>{if($('#m')){closeM();return true}if(v.s!='home'){go('home');return true}return false};
+          window.__onBack=()=>{if($('#m')){closeM();return true}if(v.s!='home'){goBack();return true}return false};
           render();
           if(db.settings.rt&&!count())driveRestore(true).then(ok=>{if(ok){render();alert('Drive-ல் இருந்து data restore ஆச்சு ✅')}});
           </script></body></html>
