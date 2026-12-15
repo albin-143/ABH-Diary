@@ -122,6 +122,10 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
+              <queries>
+                  <package android:name="com.whatsapp"/>
+                  <package android:name="com.whatsapp.w4b"/>
+              </queries>
               <application
                   android:allowBackup="true"
                   android:icon="@drawable/ic_launcher"
@@ -206,6 +210,9 @@ jobs:
           .edbtn{border:0;background:#e2e8f0;color:var(--bd);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700}
           .note{font-size:13px;color:var(--m);line-height:1.45;margin-top:4px}
           .empty{text-align:center;color:var(--m);padding:34px 16px}
+          .sbox{border:1px solid var(--l);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+          .sbox b{display:block;font-size:14px;margin-bottom:8px}
+          .sbox .b2{margin-bottom:0}
           </style></head><body><div id="app"></div>
           <script>
           const $=s=>document.querySelector(s),app=$('#app');
@@ -232,6 +239,10 @@ jobs:
             place:'இடம் / வேலை',amt:'தொகை (₹)',date:'தேதி',note:'குறிப்பு (விரும்பினால்)',
             tblHint:'கட்டத்தை அழுத்திப் பிடித்தால் தொகை மாற்றலாம் · இரு விரலால் Zoom செய்யலாம்',
             machSec:'மெசின் வாடகை / கூடுதல்',addM:'+ மெசின் வாடகை சேர்',newM:'புதிய மெசின் வாடகை',editM:'பெயர் மாற்று',
+            waNum:'📲 WhatsApp (நம்பருக்கு)',othShare:'📤 Share',smsNum:'💬 SMS (நம்பருக்கு)',
+            noPhone:'மொபைல் எண் சேமிக்கப்படவில்லை! ✎ தட்டி மொபைல் எண் சேர்க்கவும்.',
+            shTxt:'📝 Text ஆக அனுப்பு',shPdf:'📄 PDF ஆக அனுப்பு',shImg:'🖼️ Image ஆக அனுப்பு',
+            subTotals:'துணைத் தொடர்பு வாரியான மொத்தம்',details:'விவரம்',type:'வகை',contact:'தொடர்பு',
             settings:'அமைப்புகள்',lang:'மொழி',split:'தொகையைப் பிரித்துக் கொடு',
             splitDesc:'On: ₹3600 கொடுத்து 3 பேரைத் தேர்ந்தால் ஒவ்வொருவருக்கும் ₹1200. Off: கொடுத்த தொகை ஒவ்வொருவருக்கும்.',
             updTitle:'செயலியைப் புதுப்பி',updDesc:'புதிய APK பதிவிறங்கும். அதைத் தொட்டு நிறுவவும்; தரவு அழியாது.',updBtn:'↓ செயலியைப் புதுப்பி',
@@ -255,6 +266,10 @@ jobs:
             place:'Idam / Velai',amt:'Thogai (₹)',date:'Thethi',note:'Kurippu (viruppam)',
             tblHint:'Kattathai azhuthi pidicha thogai maathalam · 2 viralal Zoom pannalam',
             machSec:'Machine Rent / Extra',addM:'+ Machine Rent Ser',newM:'Puthiya Machine Rent',editM:'Peyar maathu',
+            waNum:'📲 WhatsApp (Number ku)',othShare:'📤 Share',smsNum:'💬 SMS (Number ku)',
+            noPhone:'Mobile number save aagala! ✎ thatti number serunga.',
+            shTxt:'📝 Text aaga anuppu',shPdf:'📄 PDF aaga anuppu',shImg:'🖼️ Image aaga anuppu',
+            subTotals:'Sub-contact Total',details:'Vivaram',type:'Vagai',contact:'Contact',
             settings:'Settings',lang:'Mozhi (Language)',split:'Thogaiyai pirithu kodu',
             splitDesc:'On: ₹3600 kuduthu 3 pera select panna ovvoruvarukkum ₹1200. Off: kudutha thogai ovvoruvarukkum.',
             updTitle:'App Update pannu',updDesc:'Puthiya APK download aagum. Athai thatti install pannunga; data azhiyathu.',updBtn:'↓ App Update pannu',
@@ -278,6 +293,10 @@ jobs:
             place:'Place / Work',amt:'Amount (₹)',date:'Date',note:'Note (optional)',
             tblHint:'Long press a cell to edit amount · Pinch with two fingers to zoom',
             machSec:'Machine Rent / Extra',addM:'+ Add Machine Rent',newM:'New Machine Rent',editM:'Rename',
+            waNum:'📲 WhatsApp (Saved No.)',othShare:'📤 Share',smsNum:'💬 SMS (Saved No.)',
+            noPhone:'No phone number saved! Tap ✎ to add a phone number.',
+            shTxt:'📝 Send as Text',shPdf:'📄 Send as PDF',shImg:'🖼️ Send as Image',
+            subTotals:'Sub-contact Totals',details:'Details',type:'Type',contact:'Contact',
             settings:'Settings',lang:'Language',split:'Split amount equally',
             splitDesc:'On: ₹3600 split for 3 people gives ₹1200 each. Off: full amount for each person.',
             updTitle:'Update App',updDesc:'Downloads the latest APK. Tap to install; your data stays safe.',updBtn:'↓ Update App',
@@ -528,7 +547,7 @@ jobs:
              const stc=t.dir=='porul'?'style="color:#d97706"':'';
              return `<div class=ent onclick="txModal('c','${c.id}','${t.dir}','${t.id}')"><div><b>${esc(lb)}</b><small>${fd(t.date)}${t.note?' · '+esc(t.note):''}</small></div><b class="${cl}" ${stc}>${inr(t.amt)}</b></div>`;
             }).join('')}`:''}
-            <button class="btn s" style="margin-top:8px" onclick="shareContact('${c.id}')">${esc(T('share'))}</button>
+            <button class="btn s" style="margin-top:8px" onclick="shareMod('c','${c.id}')">${esc(T('share'))}</button>
            </div>
            <button class=fab onclick="addWorkModal('${c.id}')">${esc(T('addPlace'))}</button>`;
            const tw=$('#tblw');
@@ -598,7 +617,7 @@ jobs:
             </div>
             ${list.length?`<div class=sec>${esc(T('entries'))}</div>${list.map(x=>`<div class=ent onclick="cellModal('${x.cid}','${x.eid}','${s.id}')"><div><b>${esc(x.place)}</b><small>${fd(x.date)} · ${esc(x.cname)}</small></div><b>${inr(x.sAmt)}</b></div>`).join('')}`:''}
             ${(s.tx||[]).length?`<div class=sec>${esc(T('cashSec'))}</div>${[...s.tx].reverse().map(t=>`<div class=ent onclick="txModal('s','${s.id}','${t.dir}','${t.id}')"><div><b>${esc(t.dir=='gave'?T('gave'):T('got'))}</b><small>${fd(t.date)}${t.note?' · '+esc(t.note):''}</small></div><b class="${t.dir=='gave'?'r':'g'}">${inr(t.amt)}</b></div>`).join('')}`:''}
-            <button class="btn s" style="margin-top:8px" onclick="shareSub('${s.id}')">${esc(T('share'))}</button>
+            <button class="btn s" style="margin-top:8px" onclick="shareMod('s','${s.id}')">${esc(T('share'))}</button>
            </div>`;
           }
 
@@ -742,26 +761,239 @@ jobs:
            save();closeM();render();
           }
 
+          function fmtPh(phone){let p=String(phone||'').replace(/\D/g,'');if(p.length==10)p='91'+p;return p}
+          function openExt(u){if(window.Abh)window.Abh.openUrl(u);else window.open(u,'_blank')}
           async function shareTxt(t){if(window.Abh){window.Abh.shareText(t);return}try{if(navigator.share)await navigator.share({text:t});else alert(t)}catch(e){}}
-          function shareContact(cid){
-           const c=getC(cid),st=cStats(c);
-           let t=`📒 ${c.name}\n${T('total')}: ${inr(st.work)}\n${T('gave')}: ${inr(st.gave)}\n${T('got')}: ${inr(st.got)}\n${T('porul')}: ${inr(st.porul)}\n${st.bal>=0?T('toGet'):T('toGive')}: ${inr(Math.abs(st.bal))}\n\n`;
-           (c.entries||[]).forEach(e=>{t+=`${fd(e.date)} · ${e.place}: ${inr(rowTot(e))}\n`});
-           (c.tx||[]).forEach(x=>{const lb=x.dir=='gave'?T('gave'):x.dir=='got'?T('got'):T('porul');t+=`${fd(x.date)} · ${lb}${x.note?' ('+x.note+')':''}: ${inr(x.amt)}\n`});
-           shareTxt(t);
+          const fnm=s=>String(s).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'report';
+
+          function buildTxt(kind,id){
+           if(kind=='c'){
+            const c=getC(id),st=cStats(c);
+            const linked=(c.subs||[]).map(getS).filter(Boolean),machs=(c.machines||[]).map(getM).filter(Boolean);
+            let t=`📒 ${c.name}${c.phone?' ('+c.phone+')':''}\n${T('total')}: ${inr(st.work)}\n${T('gave')}: ${inr(st.gave)}\n${T('got')}: ${inr(st.got)}\n${T('porul')}: ${inr(st.porul)}\n${st.bal>=0?T('toGet'):T('toGive')}: ${inr(Math.abs(st.bal))}\n`;
+            const rows=[...(c.entries||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+            if(rows.length){
+             t+=`\n--- ${T('entries')} ---\n`;
+             rows.forEach(e=>{
+              const pts=[];
+              linked.forEach(s=>{if(e.cells&&e.cells[s.id])pts.push(`${s.name}: ${inr(e.cells[s.id].cAmt)}`)});
+              machs.forEach(m=>{if(e.mcells&&e.mcells[m.id])pts.push(`${m.name}: ${inr(e.mcells[m.id])}`)});
+              t+=`${fd(e.date)} · ${e.place} = ${inr(rowTot(e))}${pts.length?' ('+pts.join(', ')+')':''}\n`;
+             });
+            }
+            if((c.tx||[]).length){
+             t+=`\n--- ${T('cashSec')} ---\n`;
+             c.tx.forEach(x=>{const lb=x.dir=='gave'?T('gave'):x.dir=='got'?T('got'):T('porul');t+=`${fd(x.date)} · ${lb}${x.note?' ('+x.note+')':''}: ${inr(x.amt)}\n`});
+            }
+            return t;
+           }else{
+            const s=getS(id),st=sStats(s);
+            let t=`📒 ${s.name}${s.phone?' ('+s.phone+')':''}\n${T('fixedRate')}: ${inr(s.rate||0)}\n${T('total')}: ${inr(st.work)}\n${T('gave')}: ${inr(st.gave)}\n${T('got')}: ${inr(st.got)}\n${st.bal>=0?T('toGive'):T('toGet')}: ${inr(Math.abs(st.bal))}\n`;
+            const list=[];
+            db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])list.push({date:e.date,place:e.place,cname:c.name,amt:e.cells[s.id].sAmt})}));
+            list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+            if(list.length){t+=`\n--- ${T('entries')} ---\n`;list.forEach(x=>{t+=`${fd(x.date)} · ${x.place} (${x.cname}): ${inr(x.amt)}\n`})}
+            if((s.tx||[]).length){t+=`\n--- ${T('cashSec')} ---\n`;s.tx.forEach(x=>{t+=`${fd(x.date)} · ${x.dir=='gave'?T('gave'):T('got')}${x.note?' ('+x.note+')':''}: ${inr(x.amt)}\n`})}
+            return t;
+           }
           }
-          function shareSub(sid){
-           const s=getS(sid),st=sStats(s);
-           let t=`📒 ${s.name}\n${T('total')}: ${inr(st.work)}\n${T('gave')}: ${inr(st.gave)}\n${T('got')}: ${inr(st.got)}\n${st.bal>=0?T('toGive'):T('toGet')}: ${inr(Math.abs(st.bal))}\n\n`;
-           db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])t+=`${fd(e.date)} · ${e.place} (${c.name}): ${inr(e.cells[s.id].sAmt)}\n`}));
-           shareTxt(t);
+
+          function buildSpec(kind,id){
+           const items=[];
+           if(kind=='c'){
+            const c=getC(id),st=cStats(c);
+            const linked=(c.subs||[]).map(getS).filter(Boolean),machs=(c.machines||[]).map(getM).filter(Boolean);
+            items.push({t:'sum',rows:[
+             [T('total'),inr(st.work),'#0f172a'],
+             [T('gave'),inr(st.gave),'#c62828'],
+             [T('got'),inr(st.got),'#0f8a3c'],
+             [T('porul'),inr(st.porul),'#d97706'],
+             [st.bal>=0?T('toGet'):T('toGive'),inr(Math.abs(st.bal)),st.bal>=0?'#c62828':'#0f8a3c',1]
+            ]});
+            const colTot={};linked.forEach(s=>colTot[s.id]=0);const mTot={};machs.forEach(m=>mTot[m.id]=0);
+            const rows=[...(c.entries||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+            rows.forEach(e=>{linked.forEach(s=>{if(e.cells&&e.cells[s.id])colTot[s.id]+=+(e.cells[s.id].cAmt||0)});machs.forEach(m=>{if(e.mcells&&e.mcells[m.id])mTot[m.id]+=+(e.mcells[m.id]||0)})});
+            const sumPts=[...linked.filter(s=>colTot[s.id]>0).map(s=>`${s.name}: ${inr(colTot[s.id])}`),...machs.filter(m=>mTot[m.id]>0).map(m=>`${m.name}: ${inr(mTot[m.id])}`)];
+            if(sumPts.length)items.push({t:'note',h:T('subTotals'),txt:sumPts.join('  ·  ')});
+            if(rows.length){
+             items.push({t:'sec',txt:T('entries')});
+             const cols=[{h:T('date'),w:.16},{h:T('place'),w:.22},{h:T('details'),w:.44},{h:T('amt'),w:.18,r:1}];
+             items.push({t:'th',cols});
+             rows.forEach((e,i)=>{
+              const pts=[];
+              linked.forEach(s=>{if(e.cells&&e.cells[s.id])pts.push(`${s.name}: ${inr(e.cells[s.id].cAmt)}`)});
+              machs.forEach(m=>{if(e.mcells&&e.mcells[m.id])pts.push(`${m.name}: ${inr(e.mcells[m.id])}`)});
+              items.push({t:'tr',cols,vals:[fd(e.date),e.place,pts.join(', '),inr(rowTot(e))],alt:i%2});
+             });
+            }
+            if((c.tx||[]).length){
+             items.push({t:'sec',txt:T('cashSec')});
+             const cols=[{h:T('date'),w:.18},{h:T('type'),w:.30},{h:T('note'),w:.32},{h:T('amt'),w:.20,r:1}];
+             items.push({t:'th',cols});
+             c.tx.forEach((x,i)=>{
+              const lb=x.dir=='gave'?T('gave'):x.dir=='got'?T('got'):T('porul');
+              const cl=x.dir=='gave'?'#c62828':x.dir=='got'?'#0f8a3c':'#d97706';
+              items.push({t:'tr',cols,vals:[fd(x.date),lb,x.note||'-',inr(x.amt)],c3:cl,alt:i%2});
+             });
+            }
+            return {title:c.name,sub:[c.phone,fd(today())].filter(Boolean).join(' · '),name:c.name,phone:c.phone,items};
+           }else{
+            const s=getS(id),st=sStats(s);
+            items.push({t:'sum',rows:[
+             [T('fixedRate'),inr(s.rate||0),'#0f172a'],
+             [T('total'),inr(st.work),'#0f172a'],
+             [T('gave'),inr(st.gave),'#c62828'],
+             [T('got'),inr(st.got),'#0f8a3c'],
+             [st.bal>=0?T('toGive'):T('toGet'),inr(Math.abs(st.bal)),st.bal>=0?'#c62828':'#0f8a3c',1]
+            ]});
+            const list=[];
+            db.contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])list.push({date:e.date,place:e.place,cname:c.name,amt:e.cells[s.id].sAmt})}));
+            list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+            if(list.length){
+             items.push({t:'sec',txt:T('entries')});
+             const cols=[{h:T('date'),w:.18},{h:T('place'),w:.28},{h:T('contact'),w:.34},{h:T('amt'),w:.20,r:1}];
+             items.push({t:'th',cols});
+             list.forEach((x,i)=>items.push({t:'tr',cols,vals:[fd(x.date),x.place,x.cname,inr(x.amt)],alt:i%2}));
+            }
+            if((s.tx||[]).length){
+             items.push({t:'sec',txt:T('cashSec')});
+             const cols=[{h:T('date'),w:.18},{h:T('type'),w:.30},{h:T('note'),w:.32},{h:T('amt'),w:.20,r:1}];
+             items.push({t:'th',cols});
+             s.tx.forEach((x,i)=>items.push({t:'tr',cols,vals:[fd(x.date),x.dir=='gave'?T('gave'):T('got'),x.note||'-',inr(x.amt)],c3:x.dir=='gave'?'#c62828':'#0f8a3c',alt:i%2}));
+            }
+            return {title:s.name,sub:[s.phone,fd(today())].filter(Boolean).join(' · '),name:s.name,phone:s.phone,items};
+           }
+          }
+
+          const fitT=(x,t,w)=>{t=String(t);if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…'};
+          function itemH(it){return it.t=='sum'?(26+it.rows.length*44):it.t=='note'?64:it.t=='sec'?46:44}
+          function drawHdr(x,W,M,title,sub){
+           x.fillStyle='#1a3d82';x.fillRect(0,0,W,124);x.textBaseline='middle';x.textAlign='left';
+           x.fillStyle='#fff';x.font='bold 38px sans-serif';x.fillText(fitT(x,title,W-2*M),M,48);
+           x.fillStyle='#cbd5e1';x.font='24px sans-serif';x.fillText(fitT(x,sub||'ABH Diary',W-2*M),M,90);
+          }
+          function drawItem(x,M,tw,y,it){
+           if(it.t=='sum'){
+            const h=itemH(it)-10;
+            x.fillStyle='#f8fafc';x.fillRect(M,y,tw,h);x.strokeStyle='#cbd5e1';x.lineWidth=2;x.strokeRect(M,y,tw,h);
+            let ry=y+28;
+            it.rows.forEach(r=>{
+             if(r[3]){x.fillStyle='#cbd5e1';x.fillRect(M+16,ry-20,tw-32,1.5)}
+             x.font=(r[3]?'bold 26px':'24px')+' sans-serif';
+             x.textAlign='left';x.fillStyle='#0f172a';x.fillText(r[0],M+20,ry);
+             x.textAlign='right';x.fillStyle=r[2]||'#0f172a';x.fillText(r[1],M+tw-20,ry);
+             ry+=44;
+            });
+           }else if(it.t=='note'){
+            x.textAlign='left';x.fillStyle='#1a3d82';x.font='bold 22px sans-serif';x.fillText(it.h,M,y+16);
+            x.fillStyle='#334155';x.font='22px sans-serif';x.fillText(fitT(x,it.txt,tw),M,y+44);
+           }else if(it.t=='sec'){
+            x.textAlign='left';x.fillStyle='#1a3d82';x.font='bold 26px sans-serif';x.fillText(it.txt,M,y+24);
+           }else if(it.t=='th'){
+            let cx=M;x.fillStyle='#e8f0fb';x.fillRect(M,y,tw,44);x.font='bold 22px sans-serif';
+            it.cols.forEach(c=>{const w=c.w*tw;x.fillStyle='#1a3d82';x.textAlign=c.r?'right':'left';x.fillText(c.h,c.r?cx+w-10:cx+10,y+22);cx+=w});
+           }else if(it.t=='tr'){
+            if(it.alt){x.fillStyle='#f8fafc';x.fillRect(M,y,tw,44)}
+            x.fillStyle='#e2e8f0';x.fillRect(M,y+43,tw,1);
+            let cx=M;x.font='21px sans-serif';
+            it.cols.forEach((c,j)=>{const w=c.w*tw;x.fillStyle=(j==3&&it.c3)?it.c3:'#0f172a';x.textAlign=c.r?'right':'left';x.fillText(fitT(x,it.vals[j]||'',w-18),c.r?cx+w-10:cx+10,y+22);cx+=w});
+           }
+           return y+itemH(it);
+          }
+
+          function renderImg(sp){
+           const W=1190,M=52,tw=W-2*M;
+           let H=150+sp.items.reduce((a,it)=>a+itemH(it),0)+56;
+           if(H<520)H=520;
+           const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+           x.fillStyle='#fff';x.fillRect(0,0,W,H);
+           drawHdr(x,W,M,sp.title,sp.sub);
+           let y=150;sp.items.forEach(it=>{y=drawItem(x,M,tw,y,it)});
+           x.textAlign='center';x.fillStyle='#64748b';x.font='20px sans-serif';x.fillText('ABH Diary',W/2,H-24);
+           return cv.toDataURL('image/jpeg',.92);
+          }
+
+          function renderPdfPages(sp){
+           const W=1190,H=1684,M=52,tw=W-2*M,pgs=[];
+           const pages=[[]];let cur=150;
+           sp.items.forEach(it=>{
+            const h=itemH(it);
+            if(cur+h>H-70&&pages[pages.length-1].length){pages.push([]);cur=150}
+            pages[pages.length-1].push(it);cur+=h;
+           });
+           pages.forEach((list,i)=>{
+            const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+            x.fillStyle='#fff';x.fillRect(0,0,W,H);
+            drawHdr(x,W,M,sp.title,sp.sub);
+            let y=150;list.forEach(it=>{y=drawItem(x,M,tw,y,it)});
+            x.textAlign='center';x.fillStyle='#64748b';x.font='20px sans-serif';x.fillText('ABH Diary • '+(i+1)+'/'+pages.length,W/2,H-28);
+            pgs.push(cv.toDataURL('image/jpeg',.88));
+           });
+           return pgs;
+          }
+
+          function mkPdf(pgs,W,H){const enc=new TextEncoder(),ch=[],off=[];let len=0;const add=b=>{if(typeof b=='string')b=enc.encode(b);ch.push(b);len+=b.length},obj=(i,s)=>{off[i]=len;add(i+' 0 obj\n'+s+'\nendobj\n')};
+           add('%PDF-1.4\n');const n=pgs.length;obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+pgs.map((_,i)=>(3+i*3)+' 0 R').join(' ')+']/Count '+n+'>>');
+           pgs.forEach((d,i)=>{const bt=Uint8Array.from(atob(d.split(',')[1]),c=>c.charCodeAt(0)),pid=3+i*3,cid=pid+1,iid=pid+2,cs='q 595 0 0 842 0 0 cm /Im0 Do Q';
+            obj(pid,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</Im0 '+iid+' 0 R>>>>/Contents '+cid+' 0 R>>');obj(cid,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');
+            off[iid]=len;add(iid+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+W+'/Height '+H+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+bt.length+'>>\nstream\n');add(bt);add('\nendstream\nendobj\n')});
+           const tot=3+n*3,xo=len;let xr='xref\n0 '+tot+'\n0000000000 65535 f \n';for(let i=1;i<tot;i++)xr+=String(off[i]).padStart(10,'0')+' 00000 n \n';
+           add(xr+'trailer\n<</Size '+tot+'/Root 1 0 R>>\nstartxref\n'+xo+'\n%%EOF');const out=new Uint8Array(len);let p=0;ch.forEach(b=>{out.set(b,p);p+=b.length});return out}
+          const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+
+          function shareMod(kind,id){
+           const obj=kind=='c'?getC(id):getS(id);if(!obj)return;
+           modal(`<h3>${esc(T('share'))}</h3><span class=sub>${esc(obj.name)}${obj.phone?' · '+esc(obj.phone):''}</span>
+            <div class=sbox><b>${esc(T('shTxt'))}</b><div class=b2>
+             <button class="btn g" onclick="doShare('${kind}','${id}','txt',1)">${esc(T('waNum'))}</button>
+             <button class="btn s" onclick="doShare('${kind}','${id}','txt',0)">${esc(T('othShare'))}</button>
+            </div></div>
+            <div class=sbox><b>${esc(T('shPdf'))}</b><div class=b2>
+             <button class="btn g" onclick="doShare('${kind}','${id}','pdf',1)">${esc(T('waNum'))}</button>
+             <button class="btn s" onclick="doShare('${kind}','${id}','pdf',0)">${esc(T('othShare'))}</button>
+            </div></div>
+            <div class=sbox><b>${esc(T('shImg'))}</b><div class=b2>
+             <button class="btn g" onclick="doShare('${kind}','${id}','img',1)">${esc(T('waNum'))}</button>
+             <button class="btn s" onclick="doShare('${kind}','${id}','img',0)">${esc(T('othShare'))}</button>
+            </div></div>
+            <button class="btn o" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','sms',1)">${esc(T('smsNum'))}</button>
+            <button class="btn s" onclick="closeM()">${esc(T('cancel'))}</button>`);
+          }
+
+          function doShare(kind,id,fmt,toNum){
+           const obj=kind=='c'?getC(id):getS(id);if(!obj)return;
+           const ph=fmtPh(obj.phone);
+           if(toNum&&!ph)return alert(T('noPhone'));
+           closeM();
+           if(fmt=='txt'){
+            const txt=buildTxt(kind,id);
+            if(toNum)openExt('https://wa.me/'+ph+'?text='+encodeURIComponent(txt));
+            else shareTxt(txt);
+           }else if(fmt=='sms'){
+            openExt('sms:+'+ph+'?body='+encodeURIComponent(buildTxt(kind,id)));
+           }else if(fmt=='pdf'){
+            const sp=buildSpec(kind,id),name='ABH-'+fnm(sp.name)+'-'+today()+'.pdf',data=b64(mkPdf(renderPdfPages(sp),1190,1684));
+            if(window.Abh){
+             if(toNum)window.Abh.shareFileToWa(name,data,'application/pdf',true,ph);
+             else window.Abh.shareFile(name,data,'application/pdf',true);
+            }else{
+             const a=document.createElement('a');a.href='data:application/pdf;base64,'+data;a.download=name;a.click();
+            }
+           }else if(fmt=='img'){
+            const sp=buildSpec(kind,id),name='ABH-'+fnm(sp.name)+'-'+today()+'.jpg',data=renderImg(sp).split(',')[1];
+            if(window.Abh){
+             if(toNum)window.Abh.shareFileToWa(name,data,'image/jpeg',true,ph);
+             else window.Abh.shareFile(name,data,'image/jpeg',true);
+            }else{
+             const a=document.createElement('a');a.href='data:image/jpeg;base64,'+data;a.download=name;a.click();
+            }
+           }
           }
 
           const REPO='__REPO__';
           function updateApp(){
            if(!REPO||REPO.startsWith('__'))return alert('Repo link இல்லை');
-           const u='https://github.com/'+REPO+'/releases/latest/download/ABH-Book.apk';
-           if(window.Abh)window.Abh.openUrl(u);else window.open(u,'_blank');
+           openExt('https://github.com/'+REPO+'/releases/latest/download/ABH-Book.apk');
           }
 
           function sets(){
@@ -1043,6 +1275,33 @@ jobs:
                 i.putExtra(Intent.EXTRA_STREAM, u);
                 i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 act.runOnUiThread(() -> act.startActivity(Intent.createChooser(i, name)));
+              } catch (Exception e) {}
+            }
+
+            @JavascriptInterface public void shareFileToWa(String name, String data, String mime, boolean isB64, String phone) {
+              try {
+                File f = new File(act.getCacheDir(), name);
+                byte[] bytes = isB64 ? Base64.decode(data, Base64.DEFAULT) : data.getBytes(StandardCharsets.UTF_8);
+                try (FileOutputStream fos = new FileOutputStream(f)) { fos.write(bytes); }
+                Uri u = FileProvider.getUriForFile(act, "com.abh.book.fileprovider", f);
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType(mime);
+                i.putExtra(Intent.EXTRA_STREAM, u);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                String digits = phone == null ? "" : phone.replaceAll("\\D", "");
+                if (digits.length() == 10) digits = "91" + digits;
+                if (digits.length() >= 10) i.putExtra("jid", digits + "@s.whatsapp.net");
+                i.setPackage("com.whatsapp");
+                act.runOnUiThread(() -> {
+                  try { act.startActivity(i); }
+                  catch (Exception e) {
+                    try { i.setPackage("com.whatsapp.w4b"); act.startActivity(i); }
+                    catch (Exception e2) {
+                      i.setPackage(null); i.removeExtra("jid");
+                      act.startActivity(Intent.createChooser(i, name));
+                    }
+                  }
+                });
               } catch (Exception e) {}
             }
 
