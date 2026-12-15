@@ -60,6 +60,7 @@ jobs:
           plugins {
               id 'com.android.application'
           }
+          def runNum = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
           android {
               namespace 'com.abh.book'
               compileSdk 34
@@ -67,8 +68,8 @@ jobs:
                   applicationId "com.abh.book"
                   minSdk 24
                   targetSdk 34
-                  versionCode (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
-                  versionName "1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "1")
+                  versionCode runNum
+                  versionName "1.${runNum}"
               }
               signingConfigs {
                   release {
