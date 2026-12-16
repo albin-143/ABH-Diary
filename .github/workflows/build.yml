@@ -122,6 +122,10 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
+              <queries>
+                  <package android:name="com.whatsapp"/>
+                  <package android:name="com.whatsapp.w4b"/>
+              </queries>
               <application
                   android:allowBackup="true"
                   android:icon="@drawable/ic_launcher"
@@ -190,6 +194,10 @@ jobs:
           th .tot{display:block;color:var(--bd);font-size:calc(12.5px * var(--z));margin-top:calc(3px * var(--z));white-space:nowrap}
           td.rtot{background:#f8fafc;font-weight:700;color:var(--bd)}
           td.mc{background:#fffdf5}
+          td.gotc{background:#ecfdf5;color:var(--g)}
+          td.gotc .am{color:var(--g)}
+          td.gotspan{background:#ecfdf5;text-align:left;padding:calc(4px * var(--z)) calc(10px * var(--z));width:auto;min-width:0;max-width:none}
+          td.gotspan .gotb{display:block;font-size:calc(12px * var(--z));font-weight:700;color:var(--g);white-space:nowrap}
           td .pl{display:block;font-size:calc(10.5px * var(--z));color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
           td .am{display:block;font-size:calc(12.5px * var(--z));font-weight:700;color:var(--t);margin:calc(1.5px * var(--z)) 0;white-space:nowrap}
           td .dt{display:block;font-size:calc(9.5px * var(--z));color:var(--m);white-space:nowrap}
@@ -206,12 +214,19 @@ jobs:
           .rchk.on{background:#1a56db;border-color:#1a56db;color:#fff}
           label{display:block;font-size:13px;color:var(--m);margin:8px 0 4px}
           input,select{width:100%;font:inherit;padding:12px 14px;border:1.5px solid #cbd5e1;border-radius:12px;margin-bottom:8px;background:#fff;color:var(--t)}
+          .pchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+          .pchip{display:inline-flex;align-items:center;background:#e8f0fb;border:1px solid #bfdbfe;border-radius:16px;overflow:hidden;font-size:13px}
+          .pchip b{padding:5px 8px 5px 11px;color:var(--bd);font-weight:600}
+          .pchip i{font-style:normal;padding:5px 9px 5px 5px;color:#dc2626;font-weight:700;border-left:1px solid #bfdbfe}
           .chk{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--l);border-radius:12px;margin-bottom:8px}
           .chk input{width:20px;height:20px;margin:0;accent-color:var(--b)}
           .chk span{flex:1}
           .edbtn{border:0;background:#e2e8f0;color:var(--bd);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700}
           .note{font-size:13px;color:var(--m);line-height:1.45;margin-top:4px}
           .empty{text-align:center;color:var(--m);padding:34px 16px}
+          .sbox{border:1px solid var(--l);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+          .sbox b{display:block;font-size:14px;margin-bottom:8px}
+          .sbox .b2{margin-bottom:0}
           </style></head><body><div id="app"></div>
           <script>
           const $=s=>document.querySelector(s),app=$('#app');
@@ -239,6 +254,11 @@ jobs:
             tblHint:'கட்டத்தை அழுத்திப் பிடித்தால் தொகை மாற்றலாம் · இரு விரலால் Zoom செய்யலாம்',
             machSec:'மெசின் வாடகை / கூடுதல்',addM:'+ மெசின் வாடகை சேர்',newM:'புதிய மெசின் வாடகை',editM:'பெயர் மாற்று',
             shTxt:'📝 Text ஆக அனுப்பு',shPdf:'📄 PDF ஆக அனுப்பு',shImg:'🖼️ Image ஆக அனுப்பு',
+            waNum:'📲 WhatsApp (நம்பருக்கு)',othShare:'📤 Share',smsNum:'💬 SMS (நம்பருக்கு)',
+            noPhone:'மொபைல் எண் சேமிக்கப்படவில்லை! ✎ தட்டி மொபைல் எண் சேர்க்கவும்.',
+            selSend:'யார் யார் வர வேண்டும்?',subTotals:'துணைத் தொடர்பு வாரியான மொத்தம்',details:'விவரம்',type:'வகை',contact:'தொடர்பு',
+            pdfStyle:'PDF / Image வடிவம்',pdfMatrix:'அட்டவணை வடிவம் (App போல Matrix)',pdfList:'பட்டியல் வடிவம் (பழைய List முறை)',
+            shStyle:'Share முறை',shSimple:'சாதாரண Share (PDF / Image / Text)',shWa:'WhatsApp நம்பருக்கு + தேர்வு (Filter)',
             books:'கணக்குகள் (Books)',newB:'+ புதிய கணக்கு உருவாக்கு',bName:'கணக்கு பெயர்',renB:'பெயர் மாற்று',delB:'இந்தக் கணக்கை நீக்கு',
             delBAsk:'இந்தக் கணக்கில் உள்ள எல்லா தகவலும் அழியும். நீக்கலாமா?',
             settings:'அமைப்புகள்',lang:'மொழி',split:'தொகையைப் பிரித்துக் கொடு',
@@ -265,6 +285,11 @@ jobs:
             tblHint:'Kattathai azhuthi pidicha thogai maathalam · 2 viralal Zoom pannalam',
             machSec:'Machine Rent / Extra',addM:'+ Machine Rent Ser',newM:'Puthiya Machine Rent',editM:'Peyar maathu',
             shTxt:'📝 Text aaga anuppu',shPdf:'📄 PDF aaga anuppu',shImg:'🖼️ Image aaga anuppu',
+            waNum:'📲 WhatsApp (Number ku)',othShare:'📤 Share',smsNum:'💬 SMS (Number ku)',
+            noPhone:'Mobile number save aagala! ✎ thatti number serunga.',
+            selSend:'Yaar yaar varanum?',subTotals:'Sub-contact Total',details:'Vivaram',type:'Vagai',contact:'Contact',
+            pdfStyle:'PDF / Image Design',pdfMatrix:'Matrix Table (App pola)',pdfList:'List Table (Pazhaya murai)',
+            shStyle:'Share Murai',shSimple:'Normal Share (PDF / Image / Text)',shWa:'WhatsApp Number + Filter',
             books:'Accounts (Books)',newB:'+ Puthiya Account Uruvakku',bName:'Account Peyar',renB:'Peyar maathu',delB:'Intha account ah neekku',
             delBAsk:'Intha account la ulla ella data vum azhiyum. Neekkalaama?',
             settings:'Settings',lang:'Mozhi (Language)',split:'Thogaiyai pirithu kodu',
@@ -291,6 +316,11 @@ jobs:
             tblHint:'Long press a cell to edit amount · Pinch with two fingers to zoom',
             machSec:'Machine Rent / Extra',addM:'+ Add Machine Rent',newM:'New Machine Rent',editM:'Rename',
             shTxt:'📝 Share as Text',shPdf:'📄 Share as PDF',shImg:'🖼️ Share as Image',
+            waNum:'📲 WhatsApp (Saved No.)',othShare:'📤 Share',smsNum:'💬 SMS (Saved No.)',
+            noPhone:'No phone number saved! Tap ✎ to add a phone number.',
+            selSend:'Select who to include',subTotals:'Sub-contact Totals',details:'Details',type:'Type',contact:'Contact',
+            pdfStyle:'PDF / Image Style',pdfMatrix:'Matrix Table (App style)',pdfList:'List Table (Previous style)',
+            shStyle:'Share Option',shSimple:'Normal Share (PDF / Image / Text)',shWa:'WhatsApp Number + Filter',
             books:'Accounts (Books)',newB:'+ Create New Account',bName:'Account Name',renB:'Rename',delB:'Delete this Account',
             delBAsk:'All data in this account will be deleted. Continue?',
             settings:'Settings',lang:'Language',split:'Split amount equally',
@@ -308,7 +338,7 @@ jobs:
            }
           };
 
-          function defBook(name){return {id:uid(),name:name||'ABH Diary',split:true,contacts:[],subs:[],machines:[{id:'mc1',name:'மெசின் வாடகை'}]}}
+          function defBook(name){return {id:uid(),name:name||'ABH Diary',split:true,contacts:[],subs:[],machines:[{id:'mc1',name:'மெசின் வாடகை'}],places:[]}}
           function mig(o){
            if(!o||typeof o!=='object')o={};
            if(!Array.isArray(o.books)){
@@ -316,9 +346,10 @@ jobs:
              id:'b1',name:'ABH Diary',split:o.split===undefined?true:o.split,
              contacts:Array.isArray(o.contacts)?o.contacts:[],
              subs:Array.isArray(o.subs)?o.subs:[],
-             machines:Array.isArray(o.machines)&&o.machines.length?o.machines:[{id:'mc1',name:'மெசின் வாடகை'}]
+             machines:Array.isArray(o.machines)&&o.machines.length?o.machines:[{id:'mc1',name:'மெசின் வாடகை'}],
+             places:Array.isArray(o.places)?o.places:null
             }];
-            delete o.contacts;delete o.subs;delete o.machines;delete o.split;
+            delete o.contacts;delete o.subs;delete o.machines;delete o.split;delete o.places;
            }
            if(!o.books.length)o.books.push(defBook('ABH Diary'));
            o.books.forEach(b=>{
@@ -326,11 +357,20 @@ jobs:
             if(b.split===undefined)b.split=true;
             b.contacts=b.contacts||[];b.subs=b.subs||[];
             if(!Array.isArray(b.machines)||!b.machines.length)b.machines=[{id:'mc1',name:'மெசின் வாடகை'}];
-            b.contacts.forEach(c=>{if(!Array.isArray(c.machines))c.machines=b.machines.map(m=>m.id)});
+            const ps=new Set();
+            b.contacts.forEach(c=>{
+             if(!Array.isArray(c.machines))c.machines=b.machines.map(m=>m.id);
+             (c.entries||[]).forEach((e,i)=>{if(!e.t)e.t=i+1;if(e.place)ps.add(e.place)});
+             (c.tx||[]).forEach((x,i)=>{if(!x.t)x.t=100000+i+1});
+            });
+            if(!Array.isArray(b.places))b.places=[...ps];
            });
            o.cur=o.cur||o.books[0].id;
            if(!o.books.some(b=>b.id==o.cur))o.cur=o.books[0].id;
-           o.lang=o.lang||'ta';o.settings=o.settings||{};
+           o.lang=o.lang||'ta';
+           o.pdfMode=o.pdfMode||'matrix';
+           o.shMode=o.shMode||'simple';
+           o.settings=o.settings||{};
            return o;
           }
 
@@ -342,7 +382,7 @@ jobs:
           let v={s:'home',tab:'c',id:null,q:''},hist=[],bt,dcancel=0;
           const cnt=d=>(d.books||[]).reduce((a,b)=>a+(b.contacts?b.contacts.length:0)+(b.subs?b.subs.length:0),0);
           const count=()=>cnt(db);
-          const bk=()=>JSON.stringify({app:'ABH Diary',date:new Date().toISOString(),lang:db.lang,cur:db.cur,books:db.books},null,1);
+          const bk=()=>JSON.stringify({app:'ABH Diary',date:new Date().toISOString(),lang:db.lang,pdfMode:db.pdfMode,shMode:db.shMode,cur:db.cur,books:db.books},null,1);
           function save(){localStorage.abh_diary=JSON.stringify(db);clearTimeout(bt);if(db.settings.rt)bt=setTimeout(()=>driveBackup(true),8000)}
           function go(s,id,push){if(s=='home')hist=[];else if(push)hist.push({s:v.s,id:v.id});v.s=s;v.id=id||null;render()}
           function goBack(){if(hist.length){const p=hist.pop();v.s=p.s;v.id=p.id;render()}else if(v.s!='home')go('home')}
@@ -386,6 +426,12 @@ jobs:
           function splitCalc(total,n){
            const tc=Math.round((+total||0)*100),b=Math.floor(tc/n),r=tc-b*n;
            return Array.from({length:n},(_,i)=>(b+(i==0?r:0))/100);
+          }
+          function cTimeline(c){
+           const a=[];
+           (c.entries||[]).forEach((e,i)=>a.push({k:'w',d:e.date||'',t:e.t||(i+1),e}));
+           (c.tx||[]).filter(x=>x.dir=='got').forEach((x,i)=>a.push({k:'got',d:x.date||'',t:x.t||(100000+i+1),x}));
+           return a.sort((p,q)=>p.d.localeCompare(q.d)||(p.t-q.t));
           }
 
           function home(){
@@ -561,12 +607,15 @@ jobs:
            const machs=(c.machines||[]).map(getM).filter(Boolean);
            const colTot={};linked.forEach(s=>colTot[s.id]=0);
            const mTot={};machs.forEach(m=>mTot[m.id]=0);
-           const rows=[...(c.entries||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-           rows.forEach(e=>{
-            linked.forEach(s=>{if(e.cells&&e.cells[s.id])colTot[s.id]+=+(e.cells[s.id].cAmt||0)});
-            machs.forEach(m=>{if(e.mcells&&e.mcells[m.id])mTot[m.id]+=+(e.mcells[m.id]||0)});
+           const tl=cTimeline(c);
+           tl.forEach(it=>{
+            if(it.k=='w'){
+             const e=it.e;
+             linked.forEach(s=>{if(e.cells&&e.cells[s.id])colTot[s.id]+=+(e.cells[s.id].cAmt||0)});
+             machs.forEach(m=>{if(e.mcells&&e.mcells[m.id])mTot[m.id]+=+(e.mcells[m.id]||0)});
+            }
            });
-           const dt=lastDate(true,c);
+           const dt=lastDate(true,c),span=linked.length+machs.length;
            app.innerHTML=`<div class=top>
             <div class=hdr><button class=ic onclick="goBack()">←</button><h1>${esc(c.name)}<small>${esc([c.phone,dt].filter(Boolean).join(' · '))}</small></h1><button class=ic onclick="addCModal('${c.id}')">✎</button></div>
            </div>
@@ -584,15 +633,22 @@ jobs:
             </div>
             <button class="btn o" style="margin-bottom:10px;border-color:#d97706;color:#b45309;background:#fffbeb" onclick="txModal('c','${c.id}','porul')">🛒 ${esc(T('porul'))}</button>
             <button class="btn s" style="margin-bottom:6px" onclick="linkSubsModal('${c.id}')">${esc(T('addS'))}</button>
-            ${(linked.length||machs.length)?`<div class=hint>${esc(T('tblHint'))}</div><div id=tblw class=tblw oncontextmenu="return false"><table>
+            ${(span||tl.length)?`<div class=hint>${esc(T('tblHint'))}</div><div id=tblw class=tblw oncontextmenu="return false"><table>
              <tr><th><div class=nm>${esc(T('total'))}</div><span class=tot>${inr(st.work)}</span></th>${linked.map(s=>`<th onclick="go('s','${s.id}',1)"><div class=nm>${esc(s.name)}</div><span class=tot>${inr(colTot[s.id])}</span></th>`).join('')}${machs.map(m=>`<th class=mhd onclick="addMModal('${m.id}','')"> <div class=nm>${esc(m.name)}</div><span class=tot>${inr(mTot[m.id])}</span></th>`).join('')}</tr>
-             ${rows.map(e=>`<tr><td class=rtot onclick="editRowModal('${c.id}','${e.id}')"><span class=pl>${esc(e.place)}</span><span class=am>${inr(rowTot(e))}</span><span class=dt>${fd(e.date)}</span></td>${linked.map(s=>{
-              const cell=e.cells&&e.cells[s.id];
-              return `<td data-cid="${c.id}" data-eid="${e.id}" data-sid="${s.id}">${cell?`<span class=pl>${esc(e.place)}</span><span class=am>${inr(cell.cAmt)}</span><span class=dt>${fd(e.date)}</span>`:`<span class=dt>${fd(e.date)}</span>`}</td>`;
-             }).join('')}${machs.map(m=>{
-              const mv=e.mcells&&e.mcells[m.id];
-              return `<td class=mc data-cid="${c.id}" data-eid="${e.id}" data-mid="${m.id}">${mv?`<span class=pl>${esc(e.place)}</span><span class=am>${inr(mv)}</span><span class=dt>${fd(e.date)}</span>`:`<span class=dt>${fd(e.date)}</span>`}</td>`;
-             }).join('')}</tr>`).join('')}
+             ${tl.map(it=>{
+              if(it.k=='got'){
+               const x=it.x;
+               return `<tr onclick="txModal('c','${c.id}','got','${x.id}')"><td class="rtot gotc"><span class=pl>${esc(T('got'))}</span><span class=am>${inr(x.amt)}</span><span class=dt>${fd(x.date)}</span></td>${span?`<td class=gotspan colspan="${span}"><span class=gotb>✅ ${esc(T('got'))} · ${inr(x.amt)}</span><span class=dt>${fd(x.date)}${x.note?' · '+esc(x.note):''}</span></td>`:''}</tr>`;
+              }
+              const e=it.e;
+              return `<tr><td class=rtot onclick="editRowModal('${c.id}','${e.id}')"><span class=pl>${esc(e.place)}</span><span class=am>${inr(rowTot(e))}</span><span class=dt>${fd(e.date)}</span></td>${linked.map(s=>{
+               const cell=e.cells&&e.cells[s.id];
+               return `<td data-cid="${c.id}" data-eid="${e.id}" data-sid="${s.id}">${cell?`<span class=pl>${esc(e.place)}</span><span class=am>${inr(cell.cAmt)}</span><span class=dt>${fd(e.date)}</span>`:`<span class=dt>${fd(e.date)}</span>`}</td>`;
+              }).join('')}${machs.map(m=>{
+               const mv=e.mcells&&e.mcells[m.id];
+               return `<td class=mc data-cid="${c.id}" data-eid="${e.id}" data-mid="${m.id}">${mv?`<span class=pl>${esc(e.place)}</span><span class=am>${inr(mv)}</span><span class=dt>${fd(e.date)}</span>`:`<span class=dt>${fd(e.date)}</span>`}</td>`;
+              }).join('')}</tr>`;
+             }).join('')}
             </table></div>`:''}
             ${(c.tx||[]).length?`<div class=sec>${esc(T('cashSec'))}</div>${[...c.tx].reverse().map(t=>{
              const lb=t.dir=='gave'?T('gave'):t.dir=='got'?T('got'):T('porul');
@@ -650,9 +706,9 @@ jobs:
            const st=sStats(s),dt=lastDate(false,s);
            const list=[];
            B().contacts.forEach(c=>(c.entries||[]).forEach(e=>{
-            if(e.cells&&e.cells[s.id])list.push({cid:c.id,cname:c.name,eid:e.id,place:e.place,date:e.date,sAmt:e.cells[s.id].sAmt});
+            if(e.cells&&e.cells[s.id])list.push({cid:c.id,cname:c.name,eid:e.id,place:e.place,date:e.date,t:e.t||0,sAmt:e.cells[s.id].sAmt});
            }));
-           list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+           list.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.t-a.t));
            app.innerHTML=`<div class=top>
             <div class=hdr><button class=ic onclick="goBack()">←</button><h1>${esc(s.name)}<small>${esc([s.phone,dt].filter(Boolean).join(' · '))}</small></h1><button class=ic onclick="addSModal('${s.id}')">✎</button></div>
            </div>
@@ -692,16 +748,31 @@ jobs:
            save();closeM();render();
           }
 
+          function addPlaceName(p){
+           if(!p)return;
+           const b=B();b.places=b.places||[];
+           b.places=[p,...b.places.filter(x=>x!==p)];
+          }
+          function renderPChips(){
+           const el=$('#pchips');if(!el)return;
+           el.innerHTML=(B().places||[]).map((p,i)=>`<span class=pchip><b onclick="$('#wp').value=this.textContent">${esc(p)}</b><i onclick="delPlace(${i})">×</i></span>`).join('');
+          }
+          function delPlace(i){
+           (B().places||[]).splice(i,1);save();renderPChips();
+          }
+
           function addWorkModal(cid){
            const c=getC(cid),linked=(c.subs||[]).map(getS).filter(Boolean),machs=(c.machines||[]).map(getM).filter(Boolean);
            if(!linked.length&&!machs.length){alert(T('noSubs'));return linkSubsModal(cid)}
            modal(`<h3>${esc(T('addPlace'))}</h3>
             <label>${esc(T('place'))}</label><input id=wp placeholder="${esc(T('place'))}">
+            <div id=pchips class=pchips></div>
             ${linked.length?`<label>${esc(T('amt'))}</label><input id=wa type=number inputmode=decimal placeholder="0">`:''}
             <label>${esc(T('date'))}</label><input id=wd type=date value="${today()}">
             ${linked.length?`<label>${esc(T('subs'))}</label>${linked.map(s=>`<label class=chk><input type=checkbox class=ws value="${s.id}"><span>${esc(s.name)} (${inr(s.rate||0)})</span></label>`).join('')}`:''}
             ${machs.map(m=>`<label>${esc(m.name)} (₹)</label><input type=number inputmode=decimal class=wm data-mid="${m.id}" placeholder="0">`).join('')}
             <div class=b2><button class="btn s" onclick="closeM()">${esc(T('cancel'))}</button><button class=btn onclick="saveWork('${cid}')">${esc(T('save'))}</button></div>`);
+           renderPChips();
           }
           function saveWork(cid){
            const c=getC(cid),place=$('#wp').value.trim(),amt=parseFloat($('#wa')?$('#wa').value:0)||0,date=$('#wd').value||today();
@@ -717,7 +788,8 @@ jobs:
             const amts=B().split?splitCalc(amt,ids.length):ids.map(()=>rnd2(amt));
             ids.forEach((sid,i)=>{const s=getS(sid);cells[sid]={cAmt:amts[i],sAmt:(s&&s.rate>0)?rnd2(s.rate):amts[i]}});
            }
-           c.entries.push({id:uid(),place,date,cells,mcells});
+           addPlaceName(place);
+           c.entries.push({id:uid(),place,date,t:Date.now(),cells,mcells});
            save();closeM();render();
           }
 
@@ -779,6 +851,7 @@ jobs:
           function saveRow(cid,eid){
            const c=getC(cid),e=c.entries.find(x=>x.id==eid);
            e.place=$('#rp').value.trim()||e.place;e.date=$('#rd').value||e.date;
+           addPlaceName(e.place);
            save();closeM();render();
           }
           function delRow(cid,eid){
@@ -805,7 +878,7 @@ jobs:
            if(!(amt>0))return alert(T('amt'));
            obj.tx=obj.tx||[];
            if(tid){const t=obj.tx.find(x=>x.id==tid);t.amt=rnd2(amt);t.date=date;t.note=note}
-           else obj.tx.push({id:uid(),dir,amt:rnd2(amt),date,note});
+           else obj.tx.push({id:uid(),dir,amt:rnd2(amt),date,t:Date.now(),note});
            save();closeM();render();
           }
           function delTx(kind,pid,tid){
@@ -814,6 +887,7 @@ jobs:
            save();closeM();render();
           }
 
+          function fmtPh(phone){let p=String(phone||'').replace(/\D/g,'');if(p.length==10)p='91'+p;return p}
           function openExt(u){if(window.Abh)window.Abh.openUrl(u);else window.open(u,'_blank')}
           async function shareTxt(t){if(window.Abh){window.Abh.shareText(t);return}try{if(navigator.share)await navigator.share({text:t});else alert(t)}catch(e){}}
           const fnm=s=>String(s).replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'report';
@@ -828,35 +902,44 @@ jobs:
            const machs=[...(c.machines||[]),...mIds].filter((v,i,a)=>a.indexOf(v)==i).map(getM).filter(m=>m&&mIds.has(m.id));
            return {subs,machs};
           }
+          function sUsed(s){
+           const cIds=new Set();
+           B().contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])cIds.add(c.id)}));
+           return [...cIds].map(getC).filter(Boolean);
+          }
 
           function buildTxt(kind,id,selA,selB){
            if(kind=='c'){
             const c=getC(id),linked=selA.map(getS).filter(Boolean),machs=selB.map(getM).filter(Boolean);
-            const rows=[...(c.entries||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).filter(e=>linked.some(s=>e.cells&&e.cells[s.id])||machs.some(m=>e.mcells&&e.mcells[m.id]));
+            const tl=cTimeline(c).filter(it=>it.k=='got'||linked.some(s=>it.e.cells&&it.e.cells[s.id])||machs.some(m=>it.e.mcells&&it.e.mcells[m.id]));
             let work=0;
-            rows.forEach(e=>{linked.forEach(s=>{if(e.cells&&e.cells[s.id])work+=+e.cells[s.id].cAmt||0});machs.forEach(m=>{if(e.mcells&&e.mcells[m.id])work+=+e.mcells[m.id]||0})});
+            tl.forEach(it=>{if(it.k=='w'){linked.forEach(s=>{if(it.e.cells&&it.e.cells[s.id])work+=+it.e.cells[s.id].cAmt||0});machs.forEach(m=>{if(it.e.mcells&&it.e.mcells[m.id])work+=+it.e.mcells[m.id]||0})}});
             const gave=(c.tx||[]).reduce((a,t)=>a+(t.dir=='gave'?+t.amt:0),0),got=(c.tx||[]).reduce((a,t)=>a+(t.dir=='got'?+t.amt:0),0),porul=(c.tx||[]).reduce((a,t)=>a+(t.dir=='porul'?+t.amt:0),0);
             const bal=rnd2(work+gave+porul-got);
             let t=`📒 ${B().name} - ${c.name}${c.phone?' ('+c.phone+')':''}\n${T('total')}: ${inr(work)}\n${T('gave')}: ${inr(gave)}\n${T('got')}: ${inr(got)}\n${T('porul')}: ${inr(porul)}\n${bal>=0?T('toGet'):T('toGive')}: ${inr(Math.abs(bal))}\n`;
-            if(rows.length){
+            if(tl.length){
              t+=`\n--- ${T('entries')} ---\n`;
-             rows.forEach(e=>{
-              const pts=[];let rt=0;
+             tl.forEach(it=>{
+              if(it.k=='got'){const x=it.x;t+=`${fd(x.date)} · ✅ ${T('got')}${x.note?' ('+x.note+')':''} = ${inr(x.amt)}\n`;return}
+              const e=it.e,pts=[];let rt=0;
               linked.forEach(s=>{if(e.cells&&e.cells[s.id]){const a=+e.cells[s.id].cAmt||0;rt+=a;pts.push(`${s.name}: ${inr(a)}`)}});
               machs.forEach(m=>{if(e.mcells&&e.mcells[m.id]){const a=+e.mcells[m.id]||0;rt+=a;pts.push(`${m.name}: ${inr(a)}`)}});
               t+=`${fd(e.date)} · ${e.place} = ${inr(rt)}${pts.length?' ('+pts.join(', ')+')':''}\n`;
              });
             }
-            if((c.tx||[]).length){
-             t+=`\n--- ${T('cashSec')} ---\n`;
-             c.tx.forEach(x=>{const lb=x.dir=='gave'?T('gave'):x.dir=='got'?T('got'):T('porul');t+=`${fd(x.date)} · ${lb}${x.note?' ('+x.note+')':''}: ${inr(x.amt)}\n`});
+            const otx=(c.tx||[]).filter(x=>x.dir!='got');
+            if(otx.length){
+             t+=`\n--- ${T('gave')} / ${T('porul')} ---\n`;
+             otx.forEach(x=>{const lb=x.dir=='gave'?T('gave'):T('porul');t+=`${fd(x.date)} · ${lb}${x.note?' ('+x.note+')':''}: ${inr(x.amt)}\n`});
             }
             return t;
            }else{
-            const s=getS(id),st=sStats(s),list=[];
-            B().contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])list.push({date:e.date,place:e.place,cname:c.name,amt:+e.cells[s.id].sAmt||0})}));
-            list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
-            let t=`📒 ${B().name} - ${s.name}${s.phone?' ('+s.phone+')':''}\n${T('fixedRate')}: ${inr(s.rate||0)}\n${T('total')}: ${inr(st.work)}\n${T('gave')}: ${inr(st.gave)}\n${T('got')}: ${inr(st.got)}\n${st.bal>=0?T('toGive'):T('toGet')}: ${inr(Math.abs(st.bal))}\n`;
+            const s=getS(id),cset=new Set(selA),list=[];
+            let work=0;
+            B().contacts.forEach(c=>{if(cset.has(c.id))(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id]){const a=+e.cells[s.id].sAmt||0;work+=a;list.push({date:e.date,t:e.t||0,place:e.place,cname:c.name,amt:a})}})});
+            list.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.t-b.t));
+            const gave=(s.tx||[]).reduce((a,t)=>a+(t.dir=='gave'?+t.amt:0),0),got=(s.tx||[]).reduce((a,t)=>a+(t.dir=='got'?+t.amt:0),0),bal=rnd2(work-gave+got);
+            let t=`📒 ${B().name} - ${s.name}${s.phone?' ('+s.phone+')':''}\n${T('fixedRate')}: ${inr(s.rate||0)}\n${T('total')}: ${inr(work)}\n${T('gave')}: ${inr(gave)}\n${T('got')}: ${inr(got)}\n${bal>=0?T('toGive'):T('toGet')}: ${inr(Math.abs(bal))}\n`;
             if(list.length){t+=`\n--- ${T('entries')} ---\n`;list.forEach(x=>{t+=`${fd(x.date)} · ${x.place} (${x.cname}): ${inr(x.amt)}\n`})}
             if((s.tx||[]).length){t+=`\n--- ${T('cashSec')} ---\n`;s.tx.forEach(x=>{t+=`${fd(x.date)} · ${x.dir=='gave'?T('gave'):T('got')}${x.note?' ('+x.note+')':''}: ${inr(x.amt)}\n`})}
             return t;
@@ -864,15 +947,17 @@ jobs:
           }
 
           function buildSpec(kind,id,selA,selB){
-           const items=[],b=B();
+           const items=[],b=B(),isList=db.pdfMode=='list';
            if(kind=='c'){
             const c=getC(id),linked=selA.map(getS).filter(Boolean),machs=selB.map(getM).filter(Boolean);
-            const rows=[...(c.entries||[])].sort((a,b)=>(a.date||'').localeCompare(b.date||'')).filter(e=>linked.some(s=>e.cells&&e.cells[s.id])||machs.some(m=>e.mcells&&e.mcells[m.id]));
+            const tl=cTimeline(c).filter(it=>it.k=='got'||linked.some(s=>it.e.cells&&it.e.cells[s.id])||machs.some(m=>it.e.mcells&&it.e.mcells[m.id]));
             const colTot={};linked.forEach(s=>colTot[s.id]=0);const mTot={};machs.forEach(m=>mTot[m.id]=0);
             let work=0;
-            rows.forEach(e=>{
-             linked.forEach(s=>{if(e.cells&&e.cells[s.id]){const a=+e.cells[s.id].cAmt||0;colTot[s.id]+=a;work+=a}});
-             machs.forEach(m=>{if(e.mcells&&e.mcells[m.id]){const a=+e.mcells[m.id]||0;mTot[m.id]+=a;work+=a}});
+            tl.forEach(it=>{
+             if(it.k=='w'){
+              linked.forEach(s=>{if(it.e.cells&&it.e.cells[s.id]){const a=+it.e.cells[s.id].cAmt||0;colTot[s.id]+=a;work+=a}});
+              machs.forEach(m=>{if(it.e.mcells&&it.e.mcells[m.id]){const a=+it.e.mcells[m.id]||0;mTot[m.id]+=a;work+=a}});
+             }
             });
             const gave=(c.tx||[]).reduce((a,t)=>a+(t.dir=='gave'?+t.amt:0),0),got=(c.tx||[]).reduce((a,t)=>a+(t.dir=='got'?+t.amt:0),0),porul=(c.tx||[]).reduce((a,t)=>a+(t.dir=='porul'?+t.amt:0),0);
             const bal=rnd2(work+gave+porul-got);
@@ -883,12 +968,44 @@ jobs:
              [T('porul'),inr(porul),'#d97706'],
              [bal>=0?T('toGet'):T('toGive'),inr(Math.abs(bal)),bal>=0?'#c62828':'#0f8a3c',1]
             ]});
+            if(isList){
+             const sumPts=[...linked.filter(s=>colTot[s.id]>0).map(s=>`${s.name}: ${inr(colTot[s.id])}`),...machs.filter(m=>mTot[m.id]>0).map(m=>`${m.name}: ${inr(mTot[m.id])}`)];
+             if(sumPts.length)items.push({t:'note',h:T('subTotals'),txt:sumPts.join('  ·  ')});
+             if(tl.length){
+              items.push({t:'sec',txt:T('entries')});
+              const cols=[{h:T('date'),w:.16},{h:T('place'),w:.22},{h:T('details'),w:.44},{h:T('amt'),w:.18,r:1}];
+              items.push({t:'lth',cols});
+              tl.forEach((it,i)=>{
+               if(it.k=='got'){const x=it.x;items.push({t:'ltr',cols,vals:[fd(x.date),T('got'),x.note||'-',inr(x.amt)],c3:'#0f8a3c',alt:i%2});return}
+               const e=it.e,pts=[];let rt=0;
+               linked.forEach(s=>{if(e.cells&&e.cells[s.id]){const a=+e.cells[s.id].cAmt||0;rt+=a;pts.push(`${s.name}: ${inr(a)}`)}});
+               machs.forEach(m=>{if(e.mcells&&e.mcells[m.id]){const a=+e.mcells[m.id]||0;rt+=a;pts.push(`${m.name}: ${inr(a)}`)}});
+               items.push({t:'ltr',cols,vals:[fd(e.date),e.place,pts.join(', '),inr(rt)],alt:i%2});
+              });
+             }
+             const otx=(c.tx||[]).filter(x=>x.dir!='got');
+             if(otx.length){
+              items.push({t:'gap',h:12},{t:'sec',txt:T('gave')+' / '+T('porul')});
+              const cols=[{h:T('date'),w:.18},{h:T('type'),w:.30},{h:T('note'),w:.32},{h:T('amt'),w:.20,r:1}];
+              items.push({t:'lth',cols});
+              otx.forEach((x,i)=>{
+               const lb=x.dir=='gave'?T('gave'):T('porul'),cl=x.dir=='gave'?'#c62828':'#d97706';
+               items.push({t:'ltr',cols,vals:[fd(x.date),lb,x.note||'-',inr(x.amt)],c3:cl,alt:i%2});
+              });
+             }
+             return {title:c.name,sub:[b.name,c.phone,fd(today())].filter(Boolean).join(' · '),name:c.name,nCols:1,items};
+            }
             const nCols=1+linked.length+machs.length;
-            if(rows.length&&(linked.length||machs.length)){
+            if(tl.length&&(linked.length||machs.length)){
              const hdrs=[{nm:T('total'),tot:inr(work),m:0},...linked.map(s=>({nm:s.name,tot:inr(colTot[s.id]),m:0})),...machs.map(m=>({nm:m.name,tot:inr(mTot[m.id]),m:1}))];
              items.push({t:'mth',cols:hdrs});
-             rows.forEach(e=>{
-              let rt=0;
+             tl.forEach(it=>{
+              if(it.k=='got'){
+               const x=it.x;
+               items.push({t:'mgot',n:nCols,lbl:T('got'),amt:inr(x.amt),dt:fd(x.date),note:x.note||''});
+               return;
+              }
+              const e=it.e;let rt=0;
               linked.forEach(s=>{if(e.cells&&e.cells[s.id])rt+=+e.cells[s.id].cAmt||0});
               machs.forEach(m=>{if(e.mcells&&e.mcells[m.id])rt+=+e.mcells[m.id]||0});
               const cells=[{pl:e.place,am:inr(rt),dt:fd(e.date),r:1},...linked.map(s=>{
@@ -912,23 +1029,40 @@ jobs:
             }
             return {title:c.name,sub:[b.name,c.phone,fd(today())].filter(Boolean).join(' · '),name:c.name,nCols,items};
            }else{
-            const s=getS(id),st=sStats(s),list=[];
-            b.contacts.forEach(c=>(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id])list.push({date:e.date,place:e.place,cname:c.name,amt:+e.cells[s.id].sAmt||0})}));
-            list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+            const s=getS(id),cset=new Set(selA),list=[];
+            let work=0;
+            b.contacts.forEach(c=>{if(cset.has(c.id))(c.entries||[]).forEach(e=>{if(e.cells&&e.cells[s.id]){const a=+e.cells[s.id].sAmt||0;work+=a;list.push({date:e.date,t:e.t||0,place:e.place,cname:c.name,amt:a})}})});
+            list.sort((a,b)=>(a.date||'').localeCompare(b.date||'')||(a.t-b.t));
+            const gave=(s.tx||[]).reduce((a,t)=>a+(t.dir=='gave'?+t.amt:0),0),got=(s.tx||[]).reduce((a,t)=>a+(t.dir=='got'?+t.amt:0),0),bal=rnd2(work-gave+got);
             items.push({t:'sum',rows:[[T('fixedRate'),inr(s.rate||0),'#0f172a']]});
             items.push({t:'sum',rows:[
-             [T('total'),inr(st.work),'#0f172a'],
-             [T('gave'),inr(st.gave),'#c62828'],
-             [T('got'),inr(st.got),'#0f8a3c'],
-             [st.bal>=0?T('toGive'):T('toGet'),inr(Math.abs(st.bal)),st.bal>=0?'#c62828':'#0f8a3c',1]
+             [T('total'),inr(work),'#0f172a'],
+             [T('gave'),inr(gave),'#c62828'],
+             [T('got'),inr(got),'#0f8a3c'],
+             [bal>=0?T('toGive'):T('toGet'),inr(Math.abs(bal)),bal>=0?'#c62828':'#0f8a3c',1]
             ]});
-            if(list.length){
-             items.push({t:'sec',txt:T('entries')});
-             list.forEach(x=>items.push({t:'card',l1:x.place,l2:fd(x.date)+' · '+x.cname,amt:inr(x.amt),c:'#0f172a'}));
-            }
-            if((s.tx||[]).length){
-             items.push({t:'sec',txt:T('cashSec')});
-             s.tx.slice().reverse().forEach(x=>items.push({t:'card',l1:x.dir=='gave'?T('gave'):T('got'),l2:fd(x.date)+(x.note?' · '+x.note:''),amt:inr(x.amt),c:x.dir=='gave'?'#c62828':'#0f8a3c'}));
+            if(isList){
+             if(list.length){
+              items.push({t:'sec',txt:T('entries')});
+              const cols=[{h:T('date'),w:.18},{h:T('place'),w:.28},{h:T('contact'),w:.34},{h:T('amt'),w:.20,r:1}];
+              items.push({t:'lth',cols});
+              list.forEach((x,i)=>items.push({t:'ltr',cols,vals:[fd(x.date),x.place,x.cname,inr(x.amt)],alt:i%2}));
+             }
+             if((s.tx||[]).length){
+              items.push({t:'gap',h:12},{t:'sec',txt:T('cashSec')});
+              const cols=[{h:T('date'),w:.18},{h:T('type'),w:.30},{h:T('note'),w:.32},{h:T('amt'),w:.20,r:1}];
+              items.push({t:'lth',cols});
+              s.tx.forEach((x,i)=>items.push({t:'ltr',cols,vals:[fd(x.date),x.dir=='gave'?T('gave'):T('got'),x.note||'-',inr(x.amt)],c3:x.dir=='gave'?'#c62828':'#0f8a3c',alt:i%2}));
+             }
+            }else{
+             if(list.length){
+              items.push({t:'sec',txt:T('entries')});
+              list.slice().reverse().forEach(x=>items.push({t:'card',l1:x.place,l2:fd(x.date)+' · '+x.cname,amt:inr(x.amt),c:'#0f172a'}));
+             }
+             if((s.tx||[]).length){
+              items.push({t:'sec',txt:T('cashSec')});
+              s.tx.slice().reverse().forEach(x=>items.push({t:'card',l1:x.dir=='gave'?T('gave'):T('got'),l2:fd(x.date)+(x.note?' · '+x.note:''),amt:inr(x.amt),c:x.dir=='gave'?'#c62828':'#0f8a3c'}));
+             }
             }
             return {title:s.name,sub:[b.name,s.phone,fd(today())].filter(Boolean).join(' · '),name:s.name,nCols:1,items};
            }
@@ -942,7 +1076,7 @@ jobs:
            if(!l1){l1=t;while(l1.length>1&&x.measureText(l1).width>w)l1=l1.slice(0,-1);return [l1,fitT(x,t.slice(l1.length),w)]}
            const l2=ws.slice(i).join(' ');return l2?[l1,fitT(x,l2,w)]:[l1];
           }
-          function itemH(it){return it.t=='sum'?(26+it.rows.length*44):it.t=='mth'?84:it.t=='mtr'?92:it.t=='sec'?42:it.t=='card'?78:it.h}
+          function itemH(it){return it.t=='sum'?(26+it.rows.length*44):it.t=='note'?64:it.t=='mth'?84:it.t=='mtr'?92:it.t=='mgot'?76:it.t=='lth'||it.t=='ltr'?44:it.t=='sec'?42:it.t=='card'?78:it.h}
           function drawHdr(x,W,M,title,sub){
            x.fillStyle='#1a3d82';x.fillRect(0,0,W,120);x.textBaseline='middle';x.textAlign='left';
            x.fillStyle='#fff';x.font='bold 36px sans-serif';x.fillText(fitT(x,title,W-2*M),M,46);
@@ -960,6 +1094,17 @@ jobs:
              x.textAlign='right';x.fillStyle=r[2]||'#0f172a';x.fillText(r[1],M+tw-20,ry);
              ry+=44;
             });
+           }else if(it.t=='note'){
+            x.textAlign='left';x.fillStyle='#1a3d82';x.font='bold 22px sans-serif';x.fillText(it.h,M,y+16);
+            x.fillStyle='#334155';x.font='21px sans-serif';x.fillText(fitT(x,it.txt,tw),M,y+44);
+           }else if(it.t=='lth'){
+            let cx=M;x.fillStyle='#e8f0fb';x.fillRect(M,y,tw,44);x.font='bold 22px sans-serif';
+            it.cols.forEach(c=>{const w=c.w*tw;x.fillStyle='#1a3d82';x.textAlign=c.r?'right':'left';x.fillText(c.h,c.r?cx+w-10:cx+10,y+22);cx+=w});
+           }else if(it.t=='ltr'){
+            x.fillStyle=it.alt?'#f8fafc':'#fff';x.fillRect(M,y,tw,44);
+            x.fillStyle='#e2e8f0';x.fillRect(M,y+43,tw,1);
+            let cx=M;x.font='21px sans-serif';
+            it.cols.forEach((c,j)=>{const w=c.w*tw;x.fillStyle=(j==3&&it.c3)?it.c3:'#0f172a';x.textAlign=c.r?'right':'left';x.fillText(fitT(x,it.vals[j]||'',w-18),c.r?cx+w-10:cx+10,y+22);cx+=w});
            }else if(it.t=='mth'){
             const n=it.cols.length,cw=tw/n,h=84,fs=Math.min(20,Math.max(13,Math.floor(cw/7)));
             it.cols.forEach((c,i)=>{
@@ -989,6 +1134,22 @@ jobs:
               x.font=(fs-2)+'px sans-serif';x.fillStyle='#64748b';x.fillText(c.dt,cx+cw/2,y+46);
              }
             });
+           }else if(it.t=='mgot'){
+            const cw=tw/it.n,h=76,fs=Math.min(20,Math.max(13,Math.floor(cw/7)));
+            x.fillStyle='#ecfdf5';x.fillRect(M,y,cw,h);
+            x.strokeStyle='#3b60a6';x.lineWidth=1.8;x.strokeRect(M,y,cw,h);
+            x.textAlign='center';x.textBaseline='middle';
+            x.font=(fs-1)+'px sans-serif';x.fillStyle='#0f8a3c';x.fillText(fitT(x,it.lbl,cw-10),M+cw/2,y+17);
+            x.font='bold '+(fs+1)+'px sans-serif';x.fillText(fitT(x,it.amt,cw-10),M+cw/2,y+39);
+            x.font=(fs-3)+'px sans-serif';x.fillStyle='#64748b';x.fillText(it.dt,M+cw/2,y+60);
+            if(it.n>1){
+             x.fillStyle='#ecfdf5';x.fillRect(M+cw,y,tw-cw,h);
+             x.strokeStyle='#3b60a6';x.lineWidth=1.8;x.strokeRect(M+cw,y,tw-cw,h);
+             x.textAlign='left';x.fillStyle='#0f8a3c';x.font='bold 22px sans-serif';
+             x.fillText(fitT(x,'✅ '+it.lbl+' · '+it.amt,tw-cw-28),M+cw+18,y+27);
+             x.fillStyle='#64748b';x.font='18px sans-serif';
+             x.fillText(fitT(x,it.dt+(it.note?' · '+it.note:''),tw-cw-28),M+cw+18,y+54);
+            }
            }else if(it.t=='sec'){
             x.textAlign='left';x.fillStyle='#64748b';x.font='bold 23px sans-serif';x.fillText(it.txt,M,y+22);
            }else if(it.t=='card'){
@@ -1019,11 +1180,11 @@ jobs:
            const pages=[[]];let cur=146,lastMth=null;
            sp.items.forEach(it=>{
             if(it.t=='mth')lastMth=it;
-            else if(it.t=='sec'||it.t=='card')lastMth=null;
+            else if(it.t=='sec'||it.t=='card'||it.t=='lth')lastMth=null;
             const h=itemH(it);
             if(cur+h>H-66&&pages[pages.length-1].length){
              pages.push([]);cur=146;
-             if(it.t=='mtr'&&lastMth){pages[pages.length-1].push(lastMth);cur+=itemH(lastMth)}
+             if((it.t=='mtr'||it.t=='mgot')&&lastMth){pages[pages.length-1].push(lastMth);cur+=itemH(lastMth)}
             }
             pages[pages.length-1].push(it);cur+=h;
            });
@@ -1050,28 +1211,79 @@ jobs:
 
           function shareMod(kind,id){
            const obj=kind=='c'?getC(id):getS(id);if(!obj)return;
+           if(db.shMode!='wa'){
+            modal(`<h3>${esc(T('share'))}</h3><span class=sub>${esc(obj.name)}${obj.phone?' · '+esc(obj.phone):''}</span>
+             <button class=btn style="margin-bottom:8px" onclick="doShare('${kind}','${id}','pdf',0)">${esc(T('shPdf'))}</button>
+             <button class="btn g" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','img',0)">${esc(T('shImg'))}</button>
+             <button class="btn o" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','txt',0)">${esc(T('shTxt'))}</button>
+             <button class="btn s" onclick="closeM()">${esc(T('cancel'))}</button>`);
+            return;
+           }
+           let picks='';
+           if(kind=='c'){
+            const u=cUsed(obj);
+            if(u.subs.length||u.machs.length){
+             picks=`<label>${esc(T('selSend'))}</label>`+
+              u.subs.map(s=>`<label class=chk><input type=checkbox class=shs value="${s.id}" checked><span>${esc(s.name)}</span></label>`).join('')+
+              u.machs.map(m=>`<label class=chk><input type=checkbox class=shm value="${m.id}" checked><span>${esc(m.name)}</span></label>`).join('');
+            }
+           }else{
+            const cs=sUsed(obj);
+            if(cs.length>1){
+             picks=`<label>${esc(T('selSend'))}</label>`+
+              cs.map(c=>`<label class=chk><input type=checkbox class=shs value="${c.id}" checked><span>${esc(c.name)}</span></label>`).join('');
+            }
+           }
            modal(`<h3>${esc(T('share'))}</h3><span class=sub>${esc(obj.name)}${obj.phone?' · '+esc(obj.phone):''}</span>
-            <button class=btn style="margin-bottom:8px" onclick="doShare('${kind}','${id}','pdf')">${esc(T('shPdf'))}</button>
-            <button class="btn g" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','img')">${esc(T('shImg'))}</button>
-            <button class="btn o" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','txt')">${esc(T('shTxt'))}</button>
+            ${picks}
+            <div class=sbox><b>${esc(T('shPdf'))}</b><div class=b2>
+             <button class="btn g" onclick="doShare('${kind}','${id}','pdf',1)">${esc(T('waNum'))}</button>
+             <button class="btn s" onclick="doShare('${kind}','${id}','pdf',0)">${esc(T('othShare'))}</button>
+            </div></div>
+            <div class=sbox><b>${esc(T('shImg'))}</b><div class=b2>
+             <button class="btn g" onclick="doShare('${kind}','${id}','img',1)">${esc(T('waNum'))}</button>
+             <button class="btn s" onclick="doShare('${kind}','${id}','img',0)">${esc(T('othShare'))}</button>
+            </div></div>
+            <div class=sbox><b>${esc(T('shTxt'))}</b><div class=b2>
+             <button class="btn g" onclick="doShare('${kind}','${id}','txt',1)">${esc(T('waNum'))}</button>
+             <button class="btn s" onclick="doShare('${kind}','${id}','txt',0)">${esc(T('othShare'))}</button>
+            </div></div>
+            <button class="btn o" style="margin-bottom:8px" onclick="doShare('${kind}','${id}','sms',1)">${esc(T('smsNum'))}</button>
             <button class="btn s" onclick="closeM()">${esc(T('cancel'))}</button>`);
           }
 
-          function doShare(kind,id,fmt){
+          function doShare(kind,id,fmt,toNum){
            const obj=kind=='c'?getC(id):getS(id);if(!obj)return;
+           const ph=fmtPh(obj.phone);
+           if(toNum&&!ph)return alert(T('noPhone'));
            let selA=[],selB=[];
-           if(kind=='c'){const u=cUsed(obj);selA=u.subs.map(s=>s.id);selB=u.machs.map(m=>m.id)}
+           if(db.shMode=='wa'){
+            selA=[...document.querySelectorAll('.shs:checked')].map(x=>x.value);
+            selB=[...document.querySelectorAll('.shm:checked')].map(x=>x.value);
+            if(kind=='s'&&!document.querySelector('.shs'))selA=sUsed(obj).map(c=>c.id);
+           }else{
+            if(kind=='c'){const u=cUsed(obj);selA=u.subs.map(s=>s.id);selB=u.machs.map(m=>m.id)}
+            else selA=sUsed(obj).map(c=>c.id);
+           }
            closeM();
            if(fmt=='txt'){
-            shareTxt(buildTxt(kind,id,selA,selB));
+            const txt=buildTxt(kind,id,selA,selB);
+            if(toNum)openExt('https://wa.me/'+ph+'?text='+encodeURIComponent(txt));
+            else shareTxt(txt);
+           }else if(fmt=='sms'){
+            openExt('sms:+'+ph+'?body='+encodeURIComponent(buildTxt(kind,id,selA,selB)));
            }else if(fmt=='pdf'){
             const sp=buildSpec(kind,id,selA,selB),r=renderPdfPages(sp),name='ABH-'+fnm(sp.name)+'-'+today()+'.pdf',data=b64(mkPdf(r.pgs,r.W,r.H));
-            if(window.Abh)window.Abh.shareFile(name,data,'application/pdf',true);
-            else{const a=document.createElement('a');a.href='data:application/pdf;base64,'+data;a.download=name;a.click()}
+            if(window.Abh){
+             if(toNum)window.Abh.shareFileToWa(name,data,'application/pdf',true,ph);
+             else window.Abh.shareFile(name,data,'application/pdf',true);
+            }else{const a=document.createElement('a');a.href='data:application/pdf;base64,'+data;a.download=name;a.click()}
            }else if(fmt=='img'){
             const sp=buildSpec(kind,id,selA,selB),name='ABH-'+fnm(sp.name)+'-'+today()+'.jpg',data=renderImg(sp).split(',')[1];
-            if(window.Abh)window.Abh.shareFile(name,data,'image/jpeg',true);
-            else{const a=document.createElement('a');a.href='data:image/jpeg;base64,'+data;a.download=name;a.click()}
+            if(window.Abh){
+             if(toNum)window.Abh.shareFileToWa(name,data,'image/jpeg',true,ph);
+             else window.Abh.shareFile(name,data,'image/jpeg',true);
+            }else{const a=document.createElement('a');a.href='data:image/jpeg;base64,'+data;a.download=name;a.click()}
            }
           }
 
@@ -1098,6 +1310,16 @@ jobs:
               <option value=tn ${db.lang=='tn'?'selected':''}>Tanglish</option>
               <option value=ta ${db.lang=='ta'?'selected':''}>தமிழ்</option>
               <option value=en ${db.lang=='en'?'selected':''}>English</option>
+             </select>
+             <label>${esc(T('pdfStyle'))}</label>
+             <select onchange="db.pdfMode=this.value;save()">
+              <option value=matrix ${db.pdfMode=='matrix'?'selected':''}>${esc(T('pdfMatrix'))}</option>
+              <option value=list ${db.pdfMode=='list'?'selected':''}>${esc(T('pdfList'))}</option>
+             </select>
+             <label>${esc(T('shStyle'))}</label>
+             <select style="margin-bottom:0" onchange="db.shMode=this.value;save()">
+              <option value=simple ${db.shMode=='simple'?'selected':''}>${esc(T('shSimple'))}</option>
+              <option value=wa ${db.shMode=='wa'?'selected':''}>${esc(T('shWa'))}</option>
              </select>
             </div>
             <div class=card>
@@ -1132,9 +1354,9 @@ jobs:
            try{
             const o=JSON.parse(t);
             if(!Array.isArray(o.books)&&!Array.isArray(o.contacts))throw 0;
-            const n=mig({books:o.books,contacts:o.contacts,subs:o.subs,machines:o.machines,cur:o.cur,lang:o.lang||db.lang,split:o.split});
+            const n=mig({books:o.books,contacts:o.contacts,subs:o.subs,machines:o.machines,places:o.places,cur:o.cur,lang:o.lang||db.lang,pdfMode:o.pdfMode||db.pdfMode,shMode:o.shMode||db.shMode,split:o.split});
             if(auto||confirm(cnt(n)+' records restore செய்யலாமா? இப்போதுள்ளது மாறிவிடும்.')){
-             db.books=n.books;db.cur=n.cur;if(o.lang)db.lang=o.lang;
+             db.books=n.books;db.cur=n.cur;if(o.lang)db.lang=o.lang;if(o.pdfMode)db.pdfMode=o.pdfMode;if(o.shMode)db.shMode=o.shMode;
              localStorage.abh_diary=JSON.stringify(db);
              if(!auto){save();alert('Restore ஆச்சு ✅');go('home')}
              return true;
@@ -1369,6 +1591,33 @@ jobs:
               } catch (Exception e) {}
             }
 
+            @JavascriptInterface public void shareFileToWa(String name, String data, String mime, boolean isB64, String phone) {
+              try {
+                File f = new File(act.getCacheDir(), name);
+                byte[] bytes = isB64 ? Base64.decode(data, Base64.DEFAULT) : data.getBytes(StandardCharsets.UTF_8);
+                try (FileOutputStream fos = new FileOutputStream(f)) { fos.write(bytes); }
+                Uri u = FileProvider.getUriForFile(act, "com.abh.book.fileprovider", f);
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType(mime);
+                i.putExtra(Intent.EXTRA_STREAM, u);
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                String digits = phone == null ? "" : phone.replaceAll("\\D", "");
+                if (digits.length() == 10) digits = "91" + digits;
+                if (digits.length() >= 10) i.putExtra("jid", digits + "@s.whatsapp.net");
+                i.setPackage("com.whatsapp");
+                act.runOnUiThread(() -> {
+                  try { act.startActivity(i); }
+                  catch (Exception e) {
+                    try { i.setPackage("com.whatsapp.w4b"); act.startActivity(i); }
+                    catch (Exception e2) {
+                      i.setPackage(null); i.removeExtra("jid");
+                      act.startActivity(Intent.createChooser(i, name));
+                    }
+                  }
+                });
+              } catch (Exception e) {}
+            }
+
             @JavascriptInterface public void pickContact(int id) {
               act.runOnUiThread(() -> {
                 act.pendingContactCb = id;
@@ -1428,3 +1677,4 @@ jobs:
         with:
           name: ABH-Book-APK
           path: ABH-Book.apk
+```
