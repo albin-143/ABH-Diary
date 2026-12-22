@@ -1,4 +1,3 @@
-
 name: Build ABH Book APK
 
 on:
@@ -114,11 +113,11 @@ jobs:
           .btn{width:100%;border:0;border-radius:12px;padding:13px 14px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:var(--b)}
           .btn.r{background:var(--r)}.btn.g{background:var(--g)}.btn.p{background:#d97706}.btn.s{background:#e2e8f0;color:var(--bd)}.btn.o{background:#fff;color:var(--bd);border:1.5px solid #cbd5e1}
           .fab{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);background:var(--bd);color:#fff;border:0;border-radius:14px;padding:15px;font:inherit;font-weight:700;font-size:16px;box-shadow:0 4px 14px #0f172a33;z-index:8}
-          .tblw{overflow:auto;max-height:66vh;background:#fff;margin:6px -14px 12px;border-top:1.5px solid #3b60a6;border-bottom:1.5px solid #3b60a6;--z:1;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
+          .tblw{overflow-x:auto;overflow-y:hidden;background:#fff;margin:6px -14px 12px;border-top:1.5px solid #3b60a6;border-bottom:1.5px solid #3b60a6;--z:1;--ty:0px;touch-action:pan-x pan-y;-webkit-user-select:none;user-select:none}
           table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content}
           th,td{border-right:1px solid #3b60a6;border-bottom:1px solid #3b60a6;width:calc(82px * var(--z));min-width:calc(82px * var(--z));max-width:calc(82px * var(--z));height:calc(52px * var(--z));padding:calc(4px * var(--z));text-align:center;vertical-align:middle;overflow:hidden}
           th:first-child,td:first-child{border-left:1px solid #3b60a6}
-          th{position:sticky;top:0;z-index:5;background:#f8fafc;font-weight:700;font-size:calc(11px * var(--z));line-height:1.15;box-shadow:0 1px 0 #3b60a6}th.mhd{background:#fffbeb}
+          th{position:relative;z-index:5;transform:translate3d(0,var(--ty),0);will-change:transform;background:#f8fafc;font-weight:700;font-size:calc(11px * var(--z));line-height:1.15;box-shadow:0 1px 0 #3b60a6,0 -1px 0 #3b60a6}th.mhd{background:#fffbeb}
           th .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
           th .tot{display:block;color:var(--bd);font-size:calc(12.5px * var(--z));margin-top:calc(3px * var(--z));white-space:nowrap}
           td.rtot{background:#f8fafc;font-weight:700;color:var(--bd)}td.mc{background:#fffdf5}
@@ -198,9 +197,11 @@ jobs:
           const cnt=d=>(d.books||[]).reduce((a,b)=>a+(b.contacts?b.contacts.length:0)+(b.subs?b.subs.length:0),0),count=()=>cnt(db);
           const bk=()=>JSON.stringify({app:'ABH Diary',date:new Date().toISOString(),lang:db.lang,pdfMode:db.pdfMode,shMode:db.shMode,labels:db.labels,cur:db.cur,books:db.books},null,1);
           function save(){localStorage.abh_diary=JSON.stringify(db);clearTimeout(bt);if(db.settings.rt)bt=setTimeout(()=>{driveBackup(true);syncBills()},8000)}
+          function syncHdr(){const tw=$('#tblw'),topEl=$('.top');if(!tw||!topEl)return;const tbl=tw.querySelector('table'),th=tbl&&tbl.querySelector('th');if(!tbl||!th)return;const topB=topEl.getBoundingClientRect().bottom,r=tbl.getBoundingClientRect(),maxDy=Math.max(0,r.height-th.offsetHeight),dy=r.top<topB?Math.min(maxDy,topB-r.top):0;tw.style.setProperty('--ty',dy.toFixed(1)+'px')}
+          window.addEventListener('scroll',syncHdr,{passive:true});
           function go(s,id,push){if(s=='home')hist=[];else if(push)hist.push({s:v.s,id:v.id});v.s=s;v.id=id||null;render()}
           function goBack(){if(hist.length){const p=hist.pop();v.s=p.s;v.id=p.id;render()}else if(v.s!='home')go('home')}
-          function render(){v.s=='home'?home():v.s=='c'?cView():v.s=='s'?sView():sets();scrollTo(0,0)}
+          function render(){v.s=='home'?home():v.s=='c'?cView():v.s=='s'?sView():sets();scrollTo(0,0);syncHdr()}
           function modal(h){closeM();const d=document.createElement('div');d.id='m';d.innerHTML='<div class="sh">'+h+'</div>';d.onclick=e=>{if(e.target==d)closeM()};document.body.appendChild(d)}
           function closeM(){const m=$('#m');if(m)m.remove()}
           document.addEventListener('click',e=>{const pd=$('#pdrop');if(pd&&!e.target.closest('.pwrap'))pd.style.display='none'});
@@ -275,11 +276,11 @@ jobs:
            <button class="btn s" style="margin-top:8px" onclick="shareMod('c','${c.id}')">${esc(T('share'))}</button></div><button class=fab onclick="addWorkModal('${c.id}')">${esc(T('addPlace'))}</button>`;
            const tw=$('#tblw'),zk='abh_zoom_'+c.id;
            if(tw){
-            let z=parseFloat(localStorage[zk])||1;tw.style.setProperty('--z',z);
+            let z=parseFloat(localStorage[zk])||1;tw.style.setProperty('--z',z);syncHdr();
             let pz={on:false,d0:0,z0:z},lpt=0,lx=0,ly=0;const dist=ts=>Math.hypot(ts[0].clientX-ts[1].clientX,ts[0].clientY-ts[1].clientY);
             tw.addEventListener('touchstart',e=>{if(e.touches.length===2){clearTimeout(lpt);lpt=0;pz={on:true,d0:dist(e.touches),z0:z};e.preventDefault()}else if(e.touches.length===1){lx=e.touches[0].clientX;ly=e.touches[0].clientY;const td=e.target.closest('[data-cid]');if(td)lpt=setTimeout(()=>{lpt=0;if(navigator.vibrate)navigator.vibrate(35);if(td.dataset.mid)mCellModal(td.dataset.cid,td.dataset.eid,td.dataset.mid);else cellModal(td.dataset.cid,td.dataset.eid,td.dataset.sid)},480)}},{passive:false});
-            tw.addEventListener('touchmove',e=>{if(pz.on&&e.touches.length===2){e.preventDefault();z=Math.min(2.2,Math.max(0.5,pz.z0*(dist(e.touches)/pz.d0)));tw.style.setProperty('--z',z.toFixed(3))}else if(lpt&&e.touches.length===1&&(Math.abs(e.touches[0].clientX-lx)>8||Math.abs(e.touches[0].clientY-ly)>8)){clearTimeout(lpt);lpt=0}},{passive:false});
-            const endT=e=>{clearTimeout(lpt);lpt=0;if(pz.on&&(!e.touches||e.touches.length<2)){pz.on=false;localStorage[zk]=z.toFixed(3)}};
+            tw.addEventListener('touchmove',e=>{if(pz.on&&e.touches.length===2){e.preventDefault();z=Math.min(2.2,Math.max(0.5,pz.z0*(dist(e.touches)/pz.d0)));tw.style.setProperty('--z',z.toFixed(3));syncHdr()}else if(lpt&&e.touches.length===1&&(Math.abs(e.touches[0].clientX-lx)>8||Math.abs(e.touches[0].clientY-ly)>8)){clearTimeout(lpt);lpt=0}},{passive:false});
+            const endT=e=>{clearTimeout(lpt);lpt=0;if(pz.on&&(!e.touches||e.touches.length<2)){pz.on=false;localStorage[zk]=z.toFixed(3);syncHdr()}};
             tw.addEventListener('touchend',endT);tw.addEventListener('touchcancel',endT);
            }
           }
