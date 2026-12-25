@@ -531,6 +531,8 @@ jobs:
               wv = new WebView(this);
               setContentView(wv);
               WebSettings ws = wv.getSettings();
+              ws.setMinimumFontSize(1);
+              ws.setMinimumLogicalFontSize(1);
               ws.setJavaScriptEnabled(true); ws.setDomStorageEnabled(true); ws.setDatabaseEnabled(true); ws.setAllowFileAccess(true);
               wv.addJavascriptInterface(new AbhBridge(this), "Abh");
               wv.setWebViewClient(new WebViewClient() {
